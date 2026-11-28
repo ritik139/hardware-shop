@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};</script>
+<meta name="theme-color" content="#0e0c09">
 <title>Contact Korraz — Brass Door Hardware, Mumbai | Get a Quote</title>
 <meta name="description" content="Get in touch with Korraz for catalogue, pricing, or bulk project quotes on brass mortise handles and door hardware. Mumbai-based, pan-India delivery.">
 <meta name="keywords" content="brass mortise handle, door handle Mumbai, PVD finish hardware, key hole cover brass, Korras Enterprises, Korraz, architectural hardware India, contact Korraz, brass hardware enquiry">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Korras Enterprises">
 <link rel="canonical" href="https://www.korraz.in/contact.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon-180.png">
 
 <!-- Open Graph -->
@@ -83,7 +86,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
   :root{
     /* light-section (default page) tokens */
@@ -855,6 +859,7 @@ body.search-lock{ overflow:hidden; }
   .nav-cta{flex-shrink:0;}
   @media (max-width:360px){ .icon-btn{width:36px; height:36px;} .menu-toggle{width:38px; height:38px;} .hexbox{width:38px; height:38px;} .brandmark{gap:8px;} }
   .nav-search-desktop{width:clamp(170px,16vw,240px) !important;}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100000;background:#C9A24B;color:#101216;padding:10px 16px;font-weight:700;border-radius:0 0 8px 0}.skip-link:focus{left:0}
 </style>
 
 <style id="mobile-fixes">
@@ -880,6 +885,7 @@ body.search-lock{ overflow:hidden; }
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="top-bar">
   <div class="wrap top-bar-inner">    <div class="top-bar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>6 Premium PVD Finishes</div>
@@ -929,6 +935,7 @@ body.search-lock{ overflow:hidden; }
 <div class="mobile-nav-scrim" id="mobileNavScrim"></div>
 
 <!-- ================= PAGE HERO ================= -->
+<main id="main">
 <section class="page-hero" id="top">
   <div class="art">
     <img class="art-photo" src="images/catalog-demo/contactmain.jpg" alt="Korraz brass hardware showroom display" width="1024" height="420" loading="eager" fetchpriority="high">
@@ -1031,6 +1038,7 @@ body.search-lock{ overflow:hidden; }
 </section>
 
 <!-- ================= FOOTER ================= -->
+</main>
 <footer id="contact-anchor">
   <div class="wrap footer-grid">
     <div>
@@ -1275,7 +1283,7 @@ document.getElementById('newsForm').addEventListener('submit', function(e){
     {name:'Rod Latch', sub:'Heavy duty rod latches', img:'images/catalog-demo/ROd Latch/rodlatchcolor1.jpg'},
     {name:'SS Socket', sub:'Stainless steel sockets', img:'images/catalog-demo/ss socket/1 full size/1 full size.jpg'},
     {name:'SS Pane Lock', sub:'Secure stainless steel locks', img:'images/catalog-demo/ss panle lock.jpg'},
-    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg'},
+    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg'},
     {name:'Brass Pane Lock', sub:'Durable brass pane locks', img:'images/catalog-demo/brass lock.jpg'},
     {name:'Door Stopper', sub:'Reliable door stoppers', img:'images/catalog-demo/doorstoppermain.jpg'},
     {name:'L Bat', sub:'Sturdy L bats for doors', img:'images/catalog-demo/L batmain.jpg'},
@@ -1342,7 +1350,7 @@ document.getElementById('newsForm').addEventListener('submit', function(e){
       var img = item.img || '';
       var sub = item.sub || item.parent || '';
       return '<a class="search-result-item" href="'+itemUrl(item)+'">'+
-        '<img class="search-result-thumb" src="'+img+'" alt="'+item.name+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
+        '<img class="search-result-thumb" src="'+kImg(img,360)+'" alt="'+item.name+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'+
         '<span class="search-result-info"><span class="search-result-name">'+item.name+'</span><span class="search-result-sub">'+sub+'</span></span>'+
         '<svg class="search-result-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>'+
       '</a>';

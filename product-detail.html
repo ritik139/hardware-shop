@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};</script>
 <title>Product | Korraz — Premium Brass Door Hardware</title>
 <meta name="description" content="Full brass mortise handles, key hole covers and door hardware from Korraz — six premium PVD finishes. Mumbai-based manufacturer, pan-India delivery.">
 <meta name="keywords" content="brass mortise handle, door handle Mumbai, PVD finish hardware, key hole cover brass, Korras Enterprises, Korraz, architectural hardware India">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Korras Enterprises">
 <link rel="canonical" href="https://www.korraz.in/product-detail.html">
-<meta name="theme-color" content="#0e0c09">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon-180.png">
+<meta name="theme-color" content="#0e0c09">
 
 <!-- Open Graph -->
 <meta property="og:type" content="product">
@@ -33,7 +35,8 @@
 <meta name="twitter:image:alt" content="Korraz premium brass fittings">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
   :root{
     --ink:#ffffff; --panel:#f7f3ea; --panel-2:#efe8d9;
@@ -695,6 +698,7 @@
 
 
 
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100000;background:#C9A24B;color:#101216;padding:10px 16px;font-weight:700;border-radius:0 0 8px 0}.skip-link:focus{left:0}
 </style>
 <style id="header-sync">
 .top-bar{background:var(--dark); border-bottom:1px solid var(--dark-line); font-size:0.72rem;}
@@ -1023,6 +1027,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
 <style id="mobile-input-zoom-fix">@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <div id="pageLoadBar"></div>
 <div class="top-bar">
@@ -1578,7 +1583,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     grid.innerHTML = others.map(p => `
       <a class="pcard" href="product-detail.html?id=${p.id}" style="display:block;">
         <div class="pcard-media art">
-          ${p.image ? `<img class="real-photo" src="${p.image}" alt="${p.title}" loading="lazy">` : artTile(p.icon, 'Hardware')}
+          ${p.image ? `<img class="real-photo" src="${kImg(p.image,640)}" alt="${p.title}" loading="lazy" decoding="async">` : artTile(p.icon, 'Hardware')}
           <div class="pcard-actions">
             <button class="pcard-icon-btn pcard-wish" data-id="${p.id}" aria-label="Add to wishlist" data-tip="Wishlist">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg>
@@ -1636,7 +1641,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     if(kind === 'thumb'){
       return expanded
         ? '<span class="pd-more-count">\u2212</span><span class="pd-more-text">Less</span>'
-        : (previewSrc ? '<img class="pd-more-bg" src="' + escAttr(previewSrc) + '" alt="">' : '') +
+        : (previewSrc ? '<img class="pd-more-bg" src="' + kImg(escAttr(previewSrc),360) + '" alt="">' : '') +
           '<span class="pd-more-count">+' + count + '</span><span class="pd-more-text">More</span>';
     }
     if(kind === 'pill') return expanded ? 'Show less' : '+' + count + ' more';
@@ -2273,7 +2278,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     /* thumbs: one per image we have (e.g. one per colour/finish); clicking a thumb swaps the large photo */
     if(thumbsWrap){
       thumbsWrap.innerHTML = catalogImages.length
-        ? catalogImages.map((src,i) => `<div class="pd-thumb${i===defaultImageIdx?' active':''}" data-src="${escAttr(src)}"><img class="real-photo" src="${escAttr(src)}" alt="${escAttr(product.title)} view ${i+1}" style="object-fit:cover;background:#fff;" loading="lazy"></div>`).join('')
+        ? catalogImages.map((src,i) => `<div class="pd-thumb${i===defaultImageIdx?' active':''}" data-src="${escAttr(src)}"><img class="real-photo" src="${kImg(escAttr(src),360)}" alt="${escAttr(product.title)} view ${i+1}" style="object-fit:cover;background:#fff;" loading="lazy" decoding="async"></div>`).join('')
         : Array.from({length:4}).map((_,i) => `<div class="pd-thumb${i===0?' active':''}"><div class="art"><div class="icon">${ICONS.mortise}</div></div></div>`).join('');
       thumbsWrap.querySelectorAll('.pd-thumb').forEach((t,i) => {
         t.addEventListener('click', () => {
@@ -2413,7 +2418,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
       return `
       <a class="pcard" href="${url}" style="display:block;">
         <div class="pcard-media art">
-          ${it.img ? `<img class="real-photo" src="${it.img}" alt="${escAttr(it.name)}" loading="lazy">` : ''}
+          ${it.img ? `<img class="real-photo" src="${kImg(it.img,640)}" alt="${escAttr(it.name)}" loading="lazy" decoding="async">` : ''}
           <div class="pcard-actions">
             <button class="pcard-icon-btn pcard-wish" data-id="${id}" data-name="${escAttr(it.name)}" data-sub="${escAttr(it.sub || '')}" data-cat="${escAttr(product.category)}" data-url="${safeUrl}" data-sizes="${safeSizes}" data-img="${escAttr(it.img || '')}" aria-label="Add to wishlist" data-tip="Wishlist">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg>
@@ -2491,7 +2496,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
         syncMainWishState();
       };
       setMain(images[0]);
-      thumbsWrap.innerHTML = images.map((src,i) => `<div class="pd-thumb${i===0?' active':''}" data-src="${src}"><img class="real-photo" src="${src}" alt="${product.title} view ${i+1}" loading="lazy"></div>`).join('');
+      thumbsWrap.innerHTML = images.map((src,i) => `<div class="pd-thumb${i===0?' active':''}" data-src="${src}"><img class="real-photo" src="${kImg(src,360)}" alt="${product.title} view ${i+1}" loading="lazy" decoding="async"></div>`).join('');
       thumbsWrap.querySelectorAll('.pd-thumb').forEach(t => {
         t.addEventListener('click', () => {
           thumbsWrap.querySelectorAll('.pd-thumb').forEach(x => x.classList.remove('active'));
@@ -3098,7 +3103,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     {name:'Rod Latch', sub:'Heavy duty rod latches', img:'images/catalog-demo/ROd Latch/rodlatchcolor1.jpg'},
     {name:'SS Socket', sub:'Stainless steel sockets', img:'images/catalog-demo/ss socket/1 full size/1 full size.jpg'},
     {name:'SS Pane Lock', sub:'Secure stainless steel locks', img:'images/catalog-demo/ss panle lock.jpg'},
-    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg'},
+    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg'},
     {name:'Brass Pane Lock', sub:'Durable brass pane locks', img:'images/catalog-demo/brass lock.jpg'},
     {name:'Door Stopper', sub:'Reliable door stoppers', img:'images/catalog-demo/doorstoppermain.jpg'},
     {name:'L Bat', sub:'Sturdy L bats for doors', img:'images/catalog-demo/L batmain.jpg'},
@@ -3164,7 +3169,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
       var img = item.img || '';
       var sub = item.sub || item.parent || '';
       return '<a class="search-result-item" href="'+itemUrl(item)+'">'+
-        '<img class="search-result-thumb" src="'+img+'" alt="'+item.name+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
+        '<img class="search-result-thumb" src="'+kImg(img,360)+'" alt="'+item.name+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'+
         '<span class="search-result-info"><span class="search-result-name">'+item.name+'</span><span class="search-result-sub">'+sub+'</span></span>'+
         '<svg class="search-result-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>'+
       '</a>';

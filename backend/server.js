@@ -20,6 +20,7 @@ const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const { rateLimit } = require("./middleware/rateLimit");
 const { requireAdmin } = require("./middleware/authMiddleware");
+const webpImages = require("./middleware/webpImages");
 
 const app = express();
 const isProd = process.env.NODE_ENV === "production";
@@ -127,6 +128,7 @@ app.get("/product-detail.html", (req, res, next) => {
     html = setMetaTag(html, "name", "twitter:description", desc);
     html = setMetaTag(html, "name", "twitter:image", image);
     html = setMetaTag(html, "name", "twitter:image:alt", name);
+    res.set("Cache-Control", "no-cache");
     res.type("html").send(html);
   });
 });
@@ -144,13 +146,18 @@ app.use((req, res, next) => {
   next();
 });
 
+// Product photos: send the smaller WebP copy to browsers that support it (see middleware/webpImages.js)
+app.use("/images", webpImages(path.join(__dirname, "..", "images")));
 // Serve the public website (index.html, products.html, etc.)
 // NOTE: site files are one level ABOVE backend/, not in a "public" folder
 app.use(express.static(path.join(__dirname, ".."), {
   dotfiles: "deny",
-  // product photos/icons/fonts rarely change: let browsers keep them for 7 days (repeat visits load faster)
+  // product photos/icons/fonts rarely change: let browsers keep them for 30 days (repeat visits load faster)
+  // CSS/JS: re-checked every hour (cheap 304 when unchanged). HTML: always re-validated so edits show up at once.
   setHeaders: (res, filePath) => {
-    if (/\.(jpe?g|png|webp|avif|gif|svg|ico|woff2?)$/i.test(filePath)) res.setHeader("Cache-Control", "public, max-age=604800");
+    if (/\.(jpe?g|png|webp|avif|gif|svg|ico|woff2?)$/i.test(filePath)) res.setHeader("Cache-Control", "public, max-age=2592000");
+    else if (/\.(css|js)$/i.test(filePath)) res.setHeader("Cache-Control", "public, max-age=3600, must-revalidate");
+    else if (/\.html$/i.test(filePath)) res.setHeader("Cache-Control", "no-cache");
   },
 }));
 // Serve the admin panel UI

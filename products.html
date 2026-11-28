@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};</script>
 <title>Brass Hardware Catalogue — Tower Bolts, Hinges, Locks | Korraz</title>
 <meta name="description" content="Browse Korraz's full range of premium brass door hardware — tower bolts, hinges, key holes, locks, knobs, brackets and more. Mumbai-based, pan-India delivery.">
 <meta name="keywords" content="brass door hardware, brass tower bolt, door hinges, key hole cover, brass knobs, brackets, architectural hardware India, Korraz, Korras Enterprises">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Korras Enterprises">
 <link rel="canonical" href="https://www.korraz.in/products.html">
-<meta name="theme-color" content="#0e0c09">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon-180.png">
+<meta name="theme-color" content="#0e0c09">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -57,7 +59,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
   :root{
     /* light-section (default page) tokens */
@@ -1002,6 +1005,7 @@ body.search-lock{ overflow:hidden; }
   .nav-cta{flex-shrink:0;}
   @media (max-width:360px){ .icon-btn{width:36px; height:36px;} .menu-toggle{width:38px; height:38px;} .hexbox{width:38px; height:38px;} .brandmark{gap:8px;} }
   .nav-search-desktop{width:clamp(170px,16vw,240px) !important;}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100000;background:#C9A24B;color:#101216;padding:10px 16px;font-weight:700;border-radius:0 0 8px 0}.skip-link:focus{left:0}
 </style>
 
 <style id="mobile-fixes">
@@ -1019,6 +1023,7 @@ body.search-lock{ overflow:hidden; }
 <style id="mobile-input-zoom-fix">@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <div class="top-bar">
   <div class="wrap top-bar-inner">    <div class="top-bar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>6 Premium PVD Finishes</div>
@@ -1398,7 +1403,7 @@ const PRODUCTS = [
   {name:'Rod Latch', sub:'Heavy duty rod latches', count:1, icon:'bolt', parent:'Bolts & Latches', img:'images/catalog-demo/ROd Latch/rodlatchcolor1.jpg'},
   {name:'SS Socket', sub:'Stainless steel sockets', count:3, icon:'socket', parent:'Brackets', img:'images/catalog-demo/ss socket/1 full size/1 full size.jpg'},
   {name:'SS Pane Lock', sub:'Secure stainless steel locks', count:1, icon:'lock', parent:'Lock & Security', img:'images/catalog-demo/ss panle lock.jpg'},
-  {name:'Key', sub:'High quality brass keys', count:3, icon:'key', parent:'Lock & Security', img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg'},
+  {name:'Key', sub:'High quality brass keys', count:3, icon:'key', parent:'Lock & Security', img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg'},
   {name:'Brass Pane Lock', sub:'Durable brass pane locks', count:1, icon:'lock', parent:'Lock & Security', img:'images/catalog-demo/brass lock.jpg'},
   {name:'Door Stopper', sub:'Reliable door stoppers', count:2, icon:'stopper', parent:'Door Fittings', img:'images/catalog-demo/doorstoppermain.jpg'},
   {name:'L Bat', sub:'Sturdy L bats for doors', count:5, icon:'bracket', parent:'Door Fittings', img:'images/catalog-demo/L batmain.jpg'},
@@ -1569,10 +1574,10 @@ const CATALOG = {
     {name:'1" Full Size', sub:'1" SS Full Size Conceal Socket - Heavy · Stainless Steel · Heavy Duty · Rust Proof', img:'images/catalog-demo/ss socket/1 full size/1 full size.jpg', images:['images/catalog-demo/ss socket/1 full size/1 full size.jpg','images/catalog-demo/ss socket/1 full size/1 full sizetype1.jpg'], colors:['SSF','CP'], colorLabel:'Finish'},{name:'3x1 P Socket (25mm)', sub:'3x1 2.5mm P Socket · SSF/CP Finish · Heavy Duty Stainless Steel', img:'images/catalog-demo/ss socket/P Socket/p socket1.jpg', images:['images/catalog-demo/ss socket/P Socket/p socket1.jpg','images/catalog-demo/ss socket/P Socket/p socket2.jpg'], colors:['SSF','CP'], colorLabel:'Finish', sizes:['2.5mm','3mm']},{name:'SS 3x1 P Deluxe Curtain Heavy', img:'images/catalog-demo/ss socket deluxe heavy.jpg', colors:['CP'], colorLabel:'Finish', sizes:['3x1']}
   ]},
   'SS Pane Lock': { type:'sizes', img:'images/catalog-demo/ss panle lock.jpg', sizes:['25mm','32mm','38mm','50mm','65mm','75mm'] },
-  'Key': { type:'items', img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg', items:[
-    {name:'L Type Key', img:'images/catalog-demo/key/key long/flarekeyss steelLtype.jpg', images:['images/catalog-demo/key/key long/flarekeyss steelLtype.jpg','images/catalog-demo/key/key long/flarekeylong.jpg']},
-    {name:'PVC Key', img:'images/catalog-demo/key/key pvc heavy/flarekeypvcheavy.jpg'},
-    {name:'Small Key', img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg'}
+  'Key': { type:'items', img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg', items:[
+    {name:'L Type Key', img:'images/catalog-demo/Keh hole sy-sq/key/key long/flarekeyss steelLtype.jpg', images:['images/catalog-demo/Keh hole sy-sq/key/key long/flarekeyss steelLtype.jpg','images/catalog-demo/Keh hole sy-sq/key/key long/flarekeylong.jpg']},
+    {name:'PVC Key', img:'images/catalog-demo/Keh hole sy-sq/key/key pvc heavy/flarekeypvcheavy.jpg'},
+    {name:'Small Key', img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg'}
   ]},
   'Brass Pane Lock': { type:'sizes', img:'images/catalog-demo/brass lock.jpg', sizes:['19mm','25mm','32mm','38mm','50mm'] },
   'Door Stopper': { type:'items', items:[
@@ -1866,7 +1871,7 @@ function renderProductGrid(){
     return `
     <div class="prod-card reveal" data-idx="${i}">
       <div class="prod-card-media art cat-fill${p.shrink ? ' img-shrink' : ''}">
-        ${p.img ? `<img class="real-photo" src="${p.img}" alt="${((p.name||'') + (activeCategory && activeCategory !== p.name ? ' — ' + activeCategory : '') + ' by Korraz').replace(/"/g,'&quot;')}" ${i < 4 ? 'loading="eager"' : 'loading="lazy"'}${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">` : prodArtTile(p.icon, 'Full Brass')}
+        ${p.img ? `<img class="real-photo" src="${kImg(p.img,640)}" alt="${((p.name||'') + (activeCategory && activeCategory !== p.name ? ' — ' + activeCategory : '') + ' by Korraz').replace(/"/g,'&quot;')}" ${i < 4 ? 'loading="eager"' : 'loading="lazy"'}${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">` : prodArtTile(p.icon, 'Full Brass')}
         ${p.img ? '' : `<div class="prod-card-badge">${CAT_ICONS[p.icon] || CAT_ICONS.bracket}</div>`}
         ${(() => {
           /* every card — leaf item or top-level category — always shows
@@ -2108,7 +2113,7 @@ function renderCards(containerId, items, eyebrow, defaultIcon){
   el.innerHTML = items.map(p => `
     <div class="pcard reveal" data-id="${p.id}">
       <div class="pcard-media art">
-        ${p.image ? `<img class="real-photo" src="${p.image}" alt="${p.title} — ${eyebrow}" loading="lazy">` : artTile(p.icon || defaultIcon, 'Full Brass')}
+        ${p.image ? `<img class="real-photo" src="${kImg(p.image,640)}" alt="${p.title} — ${eyebrow}" loading="lazy" decoding="async">` : artTile(p.icon || defaultIcon, 'Full Brass')}
         <div class="pcard-actions">
           <button class="pcard-icon-btn pcard-wish" data-id="${p.id}" aria-label="Add to wishlist" data-tip="Wishlist">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg>
@@ -2342,7 +2347,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     {name:'Rod Latch', sub:'Heavy duty rod latches', img:'images/catalog-demo/ROd Latch/rodlatchcolor1.jpg'},
     {name:'SS Socket', sub:'Stainless steel sockets', img:'images/catalog-demo/ss socket/1 full size/1 full size.jpg'},
     {name:'SS Pane Lock', sub:'Secure stainless steel locks', img:'images/catalog-demo/ss panle lock.jpg'},
-    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg'},
+    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg'},
     {name:'Brass Pane Lock', sub:'Durable brass pane locks', img:'images/catalog-demo/brass lock.jpg'},
     {name:'Door Stopper', sub:'Reliable door stoppers', img:'images/catalog-demo/doorstoppermain.jpg'},
     {name:'L Bat', sub:'Sturdy L bats for doors', img:'images/catalog-demo/L batmain.jpg'},
@@ -2409,7 +2414,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
       var img = item.img || '';
       var sub = item.sub || item.parent || '';
       return '<a class="search-result-item" href="'+itemUrl(item)+'">'+
-        '<img class="search-result-thumb" src="'+img+'" alt="'+item.name+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
+        '<img class="search-result-thumb" src="'+kImg(img,360)+'" alt="'+item.name+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'+
         '<span class="search-result-info"><span class="search-result-name">'+item.name+'</span><span class="search-result-sub">'+sub+'</span></span>'+
         '<svg class="search-result-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>'+
       '</a>';

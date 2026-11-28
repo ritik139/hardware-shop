@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};</script>
+<meta name="theme-color" content="#0e0c09">
 <title>Collections | Korraz — Brass Mortise Handles &amp; Key Hole Covers</title>
 <meta name="description" content="Browse Korraz collections — brass mortise handles, key hole covers and door hardware in six premium PVD finishes. Mumbai-based, pan-India delivery.">
 <meta name="keywords" content="brass mortise handle, door handle Mumbai, PVD finish hardware, key hole cover brass, Korras Enterprises, Korraz, architectural hardware India, brass hardware collections">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Korras Enterprises">
 <link rel="canonical" href="https://www.korraz.in/collection.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon-180.png">
 
 <!-- Open Graph -->
@@ -273,7 +276,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
   :root{
     /* light-section (default page) tokens */
@@ -955,6 +959,7 @@ body.search-lock{ overflow:hidden; }
   .nav-cta{flex-shrink:0;}
   @media (max-width:360px){ .icon-btn{width:36px; height:36px;} .menu-toggle{width:38px; height:38px;} .hexbox{width:38px; height:38px;} .brandmark{gap:8px;} }
   .nav-search-desktop{width:clamp(170px,16vw,240px) !important;}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100000;background:#C9A24B;color:#101216;padding:10px 16px;font-weight:700;border-radius:0 0 8px 0}.skip-link:focus{left:0}
 </style>
 
 <style id="mobile-fixes">
@@ -984,6 +989,7 @@ body.search-lock{ overflow:hidden; }
 <style id="mobile-input-zoom-fix">@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="top-bar">
   <div class="wrap top-bar-inner">    <div class="top-bar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>6 Premium PVD Finishes</div>
@@ -1034,6 +1040,7 @@ body.search-lock{ overflow:hidden; }
 
 
 <!-- ================= COLLECTIONS HERO ================= -->
+<main id="main">
 <section class="col-hero">
   <div class="wrap col-hero-grid">
     <div>
@@ -1045,9 +1052,9 @@ body.search-lock{ overflow:hidden; }
       </div>
     </div>
     <div class="col-collage" aria-hidden="true">
-      <figure><img src="images/catalog-demo/Flare BRass/Flarepvtblack.jpg" alt="Korraz Flare brass knob in PVD finish"></figure>
-      <figure><img src="images/catalog-demo/key-hole.jpg" alt="Korraz brass key hole cover"></figure>
-      <figure><img src="images/catalog-demo/flare knob/flareberlicolor1.jpg" alt="Korraz Flare knob, brass hardware"></figure>
+      <figure><img src="images/catalog-demo/Flare BRass/Flarepvtblack.jpg?w=640" fetchpriority="high" alt="Korraz Flare brass knob in PVD finish"></figure>
+      <figure><img src="images/catalog-demo/key-hole.jpg?w=640" alt="Korraz brass key hole cover"></figure>
+      <figure><img src="images/catalog-demo/flare knob/flareberlicolor1.jpg?w=640" alt="Korraz Flare knob, brass hardware"></figure>
     </div>
   </div>
 </section>
@@ -1117,6 +1124,7 @@ body.search-lock{ overflow:hidden; }
   </div>
 </section>
 
+</main>
 <footer id="contact-anchor">
   <div class="wrap footer-grid">
     <div>
@@ -1228,7 +1236,7 @@ const COLLECTIONS = [
   {id:'lock-security', name:'Lock & Security', blurb:'Key hole covers, pane locks, keys and door eyes.', ranges:[
     {name:'Key Hole', sub:'Durable brass key holes', count:8, img:'images/catalog-demo/key-hole.jpg'},
     {name:'SS Pane Lock', sub:'Secure stainless steel locks', count:1, img:'images/catalog-demo/ss panle lock.jpg'},
-    {name:'Key', sub:'High quality brass keys', count:3, img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg'},
+    {name:'Key', sub:'High quality brass keys', count:3, img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg'},
     {name:'Brass Pane Lock', sub:'Durable brass pane locks', count:1, img:'images/catalog-demo/brass lock.jpg'},
     {name:'Door Eye', sub:'Secure door eye viewers', count:1, img:'images/catalog-demo/door eye/dooreyecolor1.jpg'}
   ]},
@@ -1287,7 +1295,7 @@ function renderCollections(){
     const items = c.ranges.reduce((n, r) => n + r.count, 0);
     const cards = c.ranges.map(r => `
       <a class="rcard" href="products.html?cat=${encodeURIComponent(r.name)}">
-        <div class="rcard-media"><img src="${r.img}" alt="${escHtml(r.name)} — Korraz ${escHtml(c.name)}" loading="lazy"></div>
+        <div class="rcard-media"><img src="${kImg(r.img,640)}" alt="${escHtml(r.name)} — Korraz ${escHtml(c.name)}" loading="lazy" decoding="async"></div>
         <div class="rcard-body">
           <div>
             <h3>${escHtml(r.name)}</h3>
@@ -1319,7 +1327,7 @@ function renderCards(containerId, items, eyebrow, defaultIcon){
   el.innerHTML = items.map(p => `
     <div class="pcard reveal" data-id="${p.id}">
       <div class="pcard-media art">
-        ${p.image ? `<img class="real-photo" src="${p.image}" alt="${p.title} — ${eyebrow}" loading="lazy">` : artTile(p.icon || defaultIcon, 'Full Brass')}
+        ${p.image ? `<img class="real-photo" src="${kImg(p.image,640)}" alt="${p.title} — ${eyebrow}" loading="lazy" decoding="async">` : artTile(p.icon || defaultIcon, 'Full Brass')}
         <div class="pcard-actions">
           <button class="pcard-icon-btn pcard-wish" data-id="${p.id}" aria-label="Add to wishlist" data-tip="Wishlist">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg>
@@ -1497,7 +1505,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     {name:'Rod Latch', sub:'Heavy duty rod latches', img:'images/catalog-demo/ROd Latch/rodlatchcolor1.jpg'},
     {name:'SS Socket', sub:'Stainless steel sockets', img:'images/catalog-demo/ss socket/1 full size/1 full size.jpg'},
     {name:'SS Pane Lock', sub:'Secure stainless steel locks', img:'images/catalog-demo/ss panle lock.jpg'},
-    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/key/key small/flarekeysmallmain.jpg'},
+    {name:'Key', sub:'High quality brass keys', img:'images/catalog-demo/Keh hole sy-sq/key/key small/flarekeysmallmain.jpg'},
     {name:'Brass Pane Lock', sub:'Durable brass pane locks', img:'images/catalog-demo/brass lock.jpg'},
     {name:'Door Stopper', sub:'Reliable door stoppers', img:'images/catalog-demo/doorstoppermain.jpg'},
     {name:'L Bat', sub:'Sturdy L bats for doors', img:'images/catalog-demo/L batmain.jpg'},
@@ -1564,7 +1572,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
       var img = item.img || '';
       var sub = item.sub || item.parent || '';
       return '<a class="search-result-item" href="'+itemUrl(item)+'">'+
-        '<img class="search-result-thumb" src="'+img+'" alt="'+item.name+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
+        '<img class="search-result-thumb" src="'+kImg(img,360)+'" alt="'+item.name+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'+
         '<span class="search-result-info"><span class="search-result-name">'+item.name+'</span><span class="search-result-sub">'+sub+'</span></span>'+
         '<svg class="search-result-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>'+
       '</a>';

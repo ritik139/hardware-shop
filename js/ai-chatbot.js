@@ -1,5 +1,5 @@
 /* =========================================================================
-   Koraaz AI Assistant — free, on-page smart chatbot widget
+   Korraz AI Assistant — free, on-page smart chatbot widget
    Self-contained: injects its own CSS + markup + logic. Just include this
    file with a single <script src="js/ai-chatbot.js" defer></script> tag.
    ========================================================================= */
@@ -8,7 +8,7 @@
 
   /* ----------------------------- knowledge base ----------------------------- */
   var BRAND = {
-    name: 'Koraaz',
+    name: 'Korraz',
     company: 'Korras Enterprises',
     tagline: 'Premium Brass Fitting',
     city: 'Goregaon (W), Mumbai',
@@ -38,13 +38,13 @@
       id: 'greeting',
       keywords: ['hi', 'hii', 'hiii', 'hello', 'hey', 'namaste', 'namaskar', 'good morning', 'good evening', 'good afternoon', 'yo'],
       reply: function () {
-        return 'Namaste! 👋 I\'m the Koraaz AI Assistant. I can help with products, sizes &amp; finishes, pricing/bulk orders, delivery, or contact details — what would you like to know?';
+        return 'Namaste! 👋 I\'m the Korraz AI Assistant. I can help with products, sizes &amp; finishes, pricing/bulk orders, delivery, or contact details — what would you like to know?';
       },
       chips: ['Browse products', 'Bulk order / pricing', 'Delivery info', 'Contact us']
     },
     {
       id: 'about',
-      keywords: ['about', 'koraaz', 'korras', 'who are you', 'kaun ho', 'company', 'kya ho', 'what is this', 'kya hai yeh', 'brand'],
+      keywords: ['about', 'koraaz', 'korraz', 'korras', 'who are you', 'kaun ho', 'company', 'kya ho', 'what is this', 'kya hai yeh', 'brand'],
       reply: function () {
         return BRAND.name + ' is the door-hardware label of ' + BRAND.company + ', based in ' + BRAND.city + '. We supply full-brass mortise handles, key hole covers and architectural door hardware in premium finishes like PVD Gold and PVD Rose Gold, with pan-India delivery. Our stock is kept in-house, so lead times stay short even on bulk orders.';
       },
@@ -145,7 +145,7 @@
       id: 'bye',
       keywords: ['bye', 'goodbye', 'see you', 'ok bye', 'chalo bye'],
       reply: function () {
-        return 'Take care! We\'re here anytime you need help with Koraaz hardware. 👋';
+        return 'Take care! We\'re here anytime you need help with Korraz hardware. 👋';
       }
     },
     {
@@ -301,11 +301,11 @@
       ' + ICON_BOT + '\
     </button>\
     <div class="kai-teaser" id="kaiTeaser">Need help? Ask our free AI assistant anything 🤖</div>\
-    <div class="kai-panel" id="kaiPanel" role="dialog" aria-label="Koraaz AI Assistant">\
+    <div class="kai-panel" id="kaiPanel" role="dialog" aria-label="Korraz AI Assistant">\
       <div class="kai-head">\
         <div class="kai-head-avatar">' + ICON_BOT + '</div>\
         <div class="kai-head-info">\
-          <div class="n">Koraaz AI Assistant</div>\
+          <div class="n">Korraz AI Assistant</div>\
           <div class="s"><i></i>Online · Instant replies</div>\
         </div>\
         <button class="kai-close" id="kaiClose" aria-label="Close chat">' + ICON_CLOSE + '</button>\
@@ -315,7 +315,7 @@
         <input class="kai-input" id="kaiInput" type="text" placeholder="Ask about products, pricing, delivery…" autocomplete="off" />\
         <button class="kai-send" id="kaiSend" aria-label="Send">' + ICON_SEND + '</button>\
       </div>\
-      <div class="kai-foot">Free <b>AI</b> Assistant · Powered by Koraaz</div>\
+      <div class="kai-foot">Free <b>AI</b> Assistant · Powered by Korraz</div>\
     </div>\
   ';
   var booted = false;
@@ -423,7 +423,7 @@
         showTyping();
         setTimeout(function () {
           hideTyping();
-          addMessage('bot', 'Namaste! 👋 I\'m the <b>Koraaz AI Assistant</b> — ask me about products, sizes, finishes, pricing, delivery or anything else. I reply instantly!', { chips: DEFAULT_CHIPS });
+          addMessage('bot', 'Namaste! 👋 I\'m the <b>Korraz AI Assistant</b> — ask me about products, sizes, finishes, pricing, delivery or anything else. I reply instantly!', { chips: DEFAULT_CHIPS });
         }, 550);
       }
       setTimeout(function () { input.focus(); }, 300);
