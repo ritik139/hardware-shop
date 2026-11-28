@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};</script>
+<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};window.kSet=function(u){if(typeof u!=="string"||!u||/^(data:|blob:|https?:|\/\/)/i.test(u)||u.indexOf("?")>=0)return "";var e;try{e=encodeURI(decodeURI(u)).replace(/,/g,"%2C")}catch(x){return ""}return e+"?w=360 360w, "+e+"?w=640 640w"};</script>
 <meta name="theme-color" content="#0e0c09">
 <title>Collections | Korraz — Brass Mortise Handles &amp; Key Hole Covers</title>
 <meta name="description" content="Browse Korraz collections — brass mortise handles, key hole covers and door hardware in six premium PVD finishes. Mumbai-based, pan-India delivery.">
@@ -1295,7 +1295,7 @@ function renderCollections(){
     const items = c.ranges.reduce((n, r) => n + r.count, 0);
     const cards = c.ranges.map(r => `
       <a class="rcard" href="products.html?cat=${encodeURIComponent(r.name)}">
-        <div class="rcard-media"><img src="${kImg(r.img,640)}" alt="${escHtml(r.name)} — Korraz ${escHtml(c.name)}" loading="lazy" decoding="async"></div>
+        <div class="rcard-media"><img src="${kImg(r.img,640)}" srcset="${kSet(r.img)}" sizes="(max-width: 480px) 50vw, 640px" alt="${escHtml(r.name)} — Korraz ${escHtml(c.name)}" loading="lazy" decoding="async"></div>
         <div class="rcard-body">
           <div>
             <h3>${escHtml(r.name)}</h3>
@@ -1327,7 +1327,7 @@ function renderCards(containerId, items, eyebrow, defaultIcon){
   el.innerHTML = items.map(p => `
     <div class="pcard reveal" data-id="${p.id}">
       <div class="pcard-media art">
-        ${p.image ? `<img class="real-photo" src="${kImg(p.image,640)}" alt="${p.title} — ${eyebrow}" loading="lazy" decoding="async">` : artTile(p.icon || defaultIcon, 'Full Brass')}
+        ${p.image ? `<img class="real-photo" src="${kImg(p.image,640)}" srcset="${kSet(p.image)}" sizes="(max-width: 480px) 50vw, 640px" alt="${p.title} — ${eyebrow}" loading="lazy" decoding="async">` : artTile(p.icon || defaultIcon, 'Full Brass')}
         <div class="pcard-actions">
           <button class="pcard-icon-btn pcard-wish" data-id="${p.id}" aria-label="Add to wishlist" data-tip="Wishlist">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg>

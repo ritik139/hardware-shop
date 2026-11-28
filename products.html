@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};</script>
+<script>window.kImg=function(u,w){return(typeof u==="string"&&u&&!/^(data:|blob:|https?:|\/\/)/i.test(u)&&u.indexOf("?")<0)?u+"?w="+w:u};window.kSet=function(u){if(typeof u!=="string"||!u||/^(data:|blob:|https?:|\/\/)/i.test(u)||u.indexOf("?")>=0)return "";var e;try{e=encodeURI(decodeURI(u)).replace(/,/g,"%2C")}catch(x){return ""}return e+"?w=360 360w, "+e+"?w=640 640w"};</script>
 <title>Brass Hardware Catalogue — Tower Bolts, Hinges, Locks | Korraz</title>
 <meta name="description" content="Browse Korraz's full range of premium brass door hardware — tower bolts, hinges, key holes, locks, knobs, brackets and more. Mumbai-based, pan-India delivery.">
 <meta name="keywords" content="brass door hardware, brass tower bolt, door hinges, key hole cover, brass knobs, brackets, architectural hardware India, Korraz, Korras Enterprises">
@@ -1871,7 +1871,7 @@ function renderProductGrid(){
     return `
     <div class="prod-card reveal" data-idx="${i}">
       <div class="prod-card-media art cat-fill${p.shrink ? ' img-shrink' : ''}">
-        ${p.img ? `<img class="real-photo" src="${kImg(p.img,640)}" alt="${((p.name||'') + (activeCategory && activeCategory !== p.name ? ' — ' + activeCategory : '') + ' by Korraz').replace(/"/g,'&quot;')}" ${i < 4 ? 'loading="eager"' : 'loading="lazy"'}${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">` : prodArtTile(p.icon, 'Full Brass')}
+        ${p.img ? `<img class="real-photo" src="${kImg(p.img,640)}" srcset="${kSet(p.img)}" sizes="(max-width: 480px) 50vw, 640px" alt="${((p.name||'') + (activeCategory && activeCategory !== p.name ? ' — ' + activeCategory : '') + ' by Korraz').replace(/"/g,'&quot;')}" ${i < 4 ? 'loading="eager"' : 'loading="lazy"'}${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">` : prodArtTile(p.icon, 'Full Brass')}
         ${p.img ? '' : `<div class="prod-card-badge">${CAT_ICONS[p.icon] || CAT_ICONS.bracket}</div>`}
         ${(() => {
           /* every card — leaf item or top-level category — always shows
@@ -2113,7 +2113,7 @@ function renderCards(containerId, items, eyebrow, defaultIcon){
   el.innerHTML = items.map(p => `
     <div class="pcard reveal" data-id="${p.id}">
       <div class="pcard-media art">
-        ${p.image ? `<img class="real-photo" src="${kImg(p.image,640)}" alt="${p.title} — ${eyebrow}" loading="lazy" decoding="async">` : artTile(p.icon || defaultIcon, 'Full Brass')}
+        ${p.image ? `<img class="real-photo" src="${kImg(p.image,640)}" srcset="${kSet(p.image)}" sizes="(max-width: 480px) 50vw, 640px" alt="${p.title} — ${eyebrow}" loading="lazy" decoding="async">` : artTile(p.icon || defaultIcon, 'Full Brass')}
         <div class="pcard-actions">
           <button class="pcard-icon-btn pcard-wish" data-id="${p.id}" aria-label="Add to wishlist" data-tip="Wishlist">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg>

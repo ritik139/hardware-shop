@@ -136,18 +136,39 @@
 
     document.getElementById('addFinishBtn').addEventListener('click', () => addFinishRow());
 
-    // Image upload -> convert to base64 so it can be stored directly in MongoDB
-    document.querySelector('input[name="imageFile"]').addEventListener('change', (e) => {
+    // Image upload -> shrink (max 1200px, WebP) -> base64 so it can be stored in MongoDB.
+    // A 4 MB phone photo becomes ~100-200 KB, so product pages load much faster.
+    const MAX_SIDE = 1200, QUALITY = 0.82;
+    function shrinkImage(file) {
+      return new Promise((resolve) => {
+        const fallback = () => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); };
+        if (!/^image\/(png|jpe?g|webp|bmp)$/i.test(file.type)) return fallback(); // gif/avif etc: keep as is
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+            const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            let out = c.toDataURL('image/webp', QUALITY);
+            if (!out.startsWith('data:image/webp')) out = c.toDataURL('image/jpeg', QUALITY); // very old browsers
+            URL.revokeObjectURL(url);
+            // only use the shrunk copy if it is really smaller than the original file
+            if (out.length * 0.75 < file.size) resolve(out); else fallback();
+          } catch (e) { fallback(); }
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); fallback(); };
+        img.src = url;
+      });
+    }
+    document.querySelector('input[name="imageFile"]').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedImageData = reader.result;
-        const preview = document.getElementById('imgPreview');
-        preview.src = uploadedImageData;
-        preview.style.display = 'block';
-      };
-      reader.readAsDataURL(file);
+      uploadedImageData = await shrinkImage(file);
+      const preview = document.getElementById('imgPreview');
+      preview.src = uploadedImageData;
+      preview.style.display = 'block';
     });
 
     async function loadExistingProduct() {
