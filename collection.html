@@ -987,6 +987,7 @@ body.search-lock{ overflow:hidden; }
   @media (min-width:641px){ header .nav-inner{padding-top:22px; padding-bottom:22px;} header.shrink .nav-inner{padding-top:13px; padding-bottom:13px;} }
 </style>
 <style id="mobile-input-zoom-fix">@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style>
+<style id="cls-fix">#colShelves:empty{min-height:100vh}#colJump .wrap:empty{min-height:56px}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1016,7 +1017,7 @@ body.search-lock{ overflow:hidden; }
       </ul>
     </nav>
     <div class="nav-cta">
-      <div class="nav-search-desktop" id="navSearchDesktop"><svg class="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="navSearchInput" placeholder="Search tower bolts, hinges, key hole…" autocomplete="off"><button type="button" class="nav-search-clear" id="navSearchClear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="nav-search-desktop" id="navSearchDesktop"><svg class="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="navSearchInput" aria-label="Search products" placeholder="Search tower bolts, hinges, key hole…" autocomplete="off"><button type="button" class="nav-search-clear" id="navSearchClear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
       <a href="wishlist.html" class="icon-btn" id="headerWishBtn" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg><span class="icon-badge zero" id="wishBadge">0</span></a>
       <a href="cart.html" class="icon-btn cart-btn" id="headerCartBtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/></svg><span class="icon-badge zero" id="cartBadge">0</span></a>
@@ -1082,7 +1083,7 @@ body.search-lock{ overflow:hidden; }
         <div class="eyebrow">Get In Touch</div>
         <h2 style="margin-top:14px;">Let's fit out your next door.</h2>
         <p>Reach out for catalogue, pricing or bulk project quotes. We usually respond within a few hours on WhatsApp.</p>
-        <a href="https://wa.me/919024655202" target="_blank" class="whatsapp-btn" style="margin-top:32px; width:max-content;">
+        <a href="https://wa.me/919024655202" target="_blank" rel="noopener" class="whatsapp-btn" style="margin-top:32px; width:max-content;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Z" opacity="0"/><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3Z"/></svg>
           WhatsApp Us Directly
         </a>
@@ -1134,8 +1135,6 @@ body.search-lock{ overflow:hidden; }
       </div>
       <p>Premium brass fittings crafted with precision, finished to perfection. Mumbai-based, shipped pan-India.</p>
       <div class="footer-social">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V5h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z"/></svg></a>
         <a href="https://wa.me/919024655202?text=Hi%2C%20I%27m%20interested%20in%20Korraz%20brass%20hardware." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 21c1-3 1.5-6 2-9a3.5 3.5 0 1 1 3 1.6c-.3 1.4-.6 3-1 4.4"/></svg></a>
       </div>
     </div>
@@ -1149,7 +1148,7 @@ body.search-lock{ overflow:hidden; }
     </div>
     <div class="footer-acc">
       <h4 class="footer-acc-toggle">Help &amp; Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></h4>
-      <div class="footer-acc-body"><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="#">Privacy Policy</a></li><li><a href="index.html#faq">Shipping &amp; Delivery</a></li></ul></div>
+      <div class="footer-acc-body"><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="index.html#faq">Shipping &amp; Delivery</a></li></ul></div>
     </div>
     <div class="footer-acc">
       <h4 class="footer-acc-toggle">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></h4>
@@ -1472,7 +1471,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     <button class="search-ov-back" id="searchOvBack" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
     <div class="search-ov-input-wrap">
       <svg class="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="search-ov-input" id="searchOvInput" enterkeyhint="go" placeholder="Search tower bolts, hinges, key hole…" autocomplete="off">
+      <input type="text" class="search-ov-input" id="searchOvInput" aria-label="Search products" enterkeyhint="go" placeholder="Search tower bolts, hinges, key hole…" autocomplete="off">
       <button class="search-ov-clear" id="searchOvClear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </div>
@@ -1493,7 +1492,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   </div>
 </div>
 
-<script src="js/search-data.js?v=2"></script>
+<script src="js/search-data.js?v=3"></script>
 <script>
 (function(){
   var FALLBACK_SEARCH_INDEX = [
@@ -1510,7 +1509,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     {name:'Door Stopper', sub:'Reliable door stoppers', img:'images/catalog-demo/doorstoppermain.jpg'},
     {name:'L Bat', sub:'Sturdy L bats for doors', img:'images/catalog-demo/L batmain.jpg'},
     {name:'Cam Bolt', sub:'Precision cam bolts', img:'images/catalog-demo/Cam bolt/Cam bolt.jpg'},
-    {name:'Pivot', sub:'Smooth door pivots', img:'images/catalog-demo/pivot_main.jpg'},
+    {name:'Pivot', sub:'Smooth door pivots', img:'images/catalog-demo/Pivot/pivot_main.jpg'},
     {name:'Flare Knob', sub:'Elegant flare knobs', img:'images/catalog-demo/flare knob/flareberlicolor1.jpg'},
     {name:'Folding Bracket', sub:'Space-saving folding brackets', img:'images/catalog-demo/Folding Bracket/Square folding bracketmain.jpg'},
     {name:'Bracket', sub:'General purpose brackets', img:'images/catalog-demo/Square Bracket/square bracketmain.jpg'},
@@ -1558,7 +1557,12 @@ document.getElementById('subForm').addEventListener('submit', function(e){
       chip.addEventListener('click', function(){
         input.value = chip.dataset.chip;
         runSearch(chip.dataset.chip);
-        input.focus();
+        if(navInput && isDesktop()){
+          /* desktop types in the header box, so show the chosen word there too */
+          navInput.value = chip.dataset.chip;
+          if(navClear) navClear.classList.add('show');
+          navInput.focus();
+        } else { input.focus(); }
       });
     });
   }
@@ -1567,13 +1571,16 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     return item.url || ('products.html?cat=' + encodeURIComponent(item.name));
   }
 
+  function esc(s){ /* names like 3/8" or 1" contain quotes - escape before putting them into HTML attributes */
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
   function renderResults(list, term){
     resultsEl.innerHTML = list.map(function(item){
       var img = item.img || '';
       var sub = item.sub || item.parent || '';
-      return '<a class="search-result-item" href="'+itemUrl(item)+'">'+
-        '<img class="search-result-thumb" src="'+kImg(img,360)+'" alt="'+item.name+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'+
-        '<span class="search-result-info"><span class="search-result-name">'+item.name+'</span><span class="search-result-sub">'+sub+'</span></span>'+
+      return '<a class="search-result-item" href="'+esc(itemUrl(item))+'">'+
+        '<img class="search-result-thumb" src="'+esc(kImg(img,360))+'" alt="'+esc(item.name)+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'+
+        '<span class="search-result-info"><span class="search-result-name">'+esc(item.name)+'</span><span class="search-result-sub">'+esc(sub)+'</span></span>'+
         '<svg class="search-result-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>'+
       '</a>';
     }).join('');
@@ -1582,7 +1589,12 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   /* case-insensitive, punctuation/space-insensitive, any word order — "KEY HOLE", "key hole", "t bolt", "T-Bolt", "tbolt" all work.
      Also finds by colour ("rose gold", "color black") and by size ("6", "6 inch", 6", 25mm, 4x12, 1/2"). Searches every category AND every
      item inside a category (js/search-data.js); best name matches come first. */
-  function normSearch(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+  var SEARCH_LIMIT = 20; /* the dropdown shows the best 20; the results page (Enter) needs every match */
+  function normSearch(s){
+    var t = String(s||'').toLowerCase();
+    try{ t = t.normalize('NFD').replace(/[\u0300-\u036f]/g,''); }catch(e){} /* "hínge" finds "hinge" */
+    return t.replace(/[^a-z0-9]+/g,' ').trim();
+  }
   function canonSize(s){
     return String(s||'').toLowerCase().replace(/\u00d7/g,'x').replace(/\s+/g,'').replace(/(\d)(?:inches|inch|in|"|'')/g,'$1in');
   }
@@ -1623,13 +1635,16 @@ document.getElementById('subForm').addEventListener('submit', function(e){
       if(score) scored.push({ item:item, score:score, i:i });
     });
     scored.sort(function(a,b){ return b.score - a.score || a.i - b.i; });
-    return scored.slice(0,20).map(function(x){ return x.item; });
+    return scored.slice(0,SEARCH_LIMIT).map(function(x){ return x.item; });
   }
+  /* spellings people type that differ from the catalogue wording (Berlin/Plump are in the product specs, the listing says Berli/Plumb) */
+  var SEARCH_SYNONYMS = { aluminum:'aluminium', berlin:'berli', plump:'plumb' };
   function searchMatches(term){
     var raw = String(term || '');
     /* "color black", "size 6", "finish gold" — drop the label word and search the value */
     var stripped = raw.replace(/\b(?:colou?rs?|sizes?|finish(?:es)?)\b/ig, ' ').replace(/\s+/g, ' ').trim();
     if(stripped) raw = stripped;
+    raw = raw.replace(/\b(?:aluminum|berlin|plump)\b/ig, function(w){ return SEARCH_SYNONYMS[w.toLowerCase()]; });
     var sm = raw.match(SIZE_IN_QUERY);
     if(sm){
       var out = scoreSearch(raw.replace(sm[0], ' '), canonSize(sm[0]));
@@ -1641,11 +1656,21 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     if(bn){
       var byName = scoreSearch(raw, null), bySize = scoreSearch('', bn[0]), seen = [], merged = [];
       byName.concat(bySize).forEach(function(it){ if(seen.indexOf(it) === -1){ seen.push(it); merged.push(it); } });
-      return merged.slice(0, 20);
+      return merged.slice(0, SEARCH_LIMIT);
     }
     return scoreSearch(raw, null);
   }
 
+  var statusEl = null;
+  function setStatus(term, n){ /* read out the result count to screen readers */
+    if(!statusEl){
+      statusEl = document.createElement('div');
+      statusEl.setAttribute('role','status'); statusEl.setAttribute('aria-live','polite');
+      statusEl.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;';
+      overlay.appendChild(statusEl);
+    }
+    statusEl.textContent = !term ? '' : (n ? (n + (n === 1 ? ' product found' : ' products found')) : 'No products found');
+  }
   function runSearch(term){
     term = (term || '').trim().toLowerCase();
     var list;
@@ -1659,6 +1684,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
       suggestEl.style.display = 'none';
     }
     clearBtn.classList.toggle('show', !!term);
+    setStatus(term, list.length);
     var viewAllEl = document.getElementById('searchViewAll'); /* only meaningful before typing — it opens the full product list */
     if(viewAllEl) viewAllEl.style.display = term ? 'none' : '';
     if(list.length === 0){
@@ -1723,6 +1749,10 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   clearBtn.addEventListener('click', function(){ input.value=''; runSearch(''); input.focus(); });
 
   if(navInput){
+    /* after Esc the box keeps focus, so a click on it fires no 'focus' event: reopen on click too */
+    navInput.addEventListener('click', function(){
+      if(!overlay.classList.contains('active')) openOverlay(true);
+    });
     navInput.addEventListener('focus', function(){
       if(!overlay.classList.contains('active')) openOverlay(true);
     });
@@ -1745,15 +1775,49 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     if(overlay.classList.contains('active')) positionDesktopOverlay();
   });
 
-  /* Enter (or the phone keyboard's Go key) opens the top result */
-  function openTopResult(e){
-    if(e.key !== 'Enter') return;
-    if(!(e.target.value || '').trim()) return;
-    var first = resultsEl.style.display !== 'none' && resultsEl.querySelector('a.search-result-item');
-    if(first){ e.preventDefault(); window.location.href = first.getAttribute('href'); }
+  /* Enter (or the phone keyboard's Go key):
+     - exactly one match                -> open it
+     - several matches, all one category -> open that category
+     - matches in several categories     -> products.html?q=... lists every matching category */
+  function allMatches(term){
+    SEARCH_LIMIT = 100000;
+    try{ return searchMatches(term); } finally { SEARCH_LIMIT = 20; }
   }
-  input.addEventListener('keydown', openTopResult);
-  if(navInput) navInput.addEventListener('keydown', openTopResult);
+  function goToSearch(e){
+    if(e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return; /* Enter that only confirms a word on a Hindi/IME keyboard */
+    var term = (e.target.value || '').trim();
+    if(!term) return;
+    var list = allMatches(term);
+    if(!list.length) return;
+    e.preventDefault();
+    var cats = [];
+    list.forEach(function(it){
+      try{
+        var c = new URL(it.url, window.location.href).searchParams.get('cat');
+        if(c && cats.indexOf(c) === -1) cats.push(c);
+      }catch(err){}
+    });
+    if(list.length === 1 || normSearch(list[0].name) === normSearch(term)) window.location.href = list[0].url; /* one match, or the exact name was typed */
+    else if(cats.length === 1) window.location.href = 'products.html?cat=' + encodeURIComponent(cats[0]);
+    else window.location.href = 'products.html?q=' + encodeURIComponent(term);
+  }
+  input.addEventListener('keydown', goToSearch);
+  if(navInput) navInput.addEventListener('keydown', goToSearch);
+
+  /* keyboard: Down moves from the box into the results, Up/Down walk the list, Up from the first goes back to the box */
+  function arrowNav(e){
+    if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if(resultsEl.style.display === 'none') return;
+    var links = Array.prototype.slice.call(resultsEl.querySelectorAll('a.search-result-item'));
+    if(!links.length) return;
+    var i = links.indexOf(document.activeElement);
+    if(e.key === 'ArrowDown'){ e.preventDefault(); (links[i + 1] || links[i] || links[0]).focus(); }
+    else if(i > 0){ e.preventDefault(); links[i - 1].focus(); }
+    else if(i === 0){ e.preventDefault(); (isDesktop() && navInput ? navInput : input).focus(); }
+  }
+  input.addEventListener('keydown', arrowNav);
+  if(navInput) navInput.addEventListener('keydown', arrowNav);
+  resultsEl.addEventListener('keydown', arrowNav);
 
   renderChips();
 })();

@@ -51,10 +51,11 @@ app.use(corsOrigins.length ? cors({ origin: corsOrigins }) : cors());
 // Body size limits: ONLY the logged-in admin product routes may send big base64 images (10 MB).
 // Everything else (login, enquiry form...) is capped at 100 KB, so nobody can flood the server with huge requests.
 // requireAdmin runs first, so strangers can't even make the server read a large body.
+// cookieParser must run BEFORE requireAdmin, otherwise req.cookies is empty on the admin product routes
+app.use(cookieParser());
 app.use("/api/products/admin", requireAdmin, express.json({ limit: "10mb" }));
 app.use(express.json({ limit: "100kb" }));
 app.use(express.urlencoded({ extended: false, limit: "20kb" }));
-app.use(cookieParser());
 
 // API answers are private/live by default; the public product routes opt in to caching themselves
 app.use("/api", (req, res, next) => {
@@ -117,6 +118,7 @@ app.get("/product-detail.html", (req, res, next) => {
     }
     html = html.replace(/<title>[\s\S]*?<\/title>/, () => "<title>" + escHtml(title) + "</title>");
     html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, (m, a, b) => a + escHtml(url) + b);
+    html = html.replace(/(<meta name=\"robots\" content=\")[^\"]*(\")/, (m, a, b) => a + "index, follow, max-image-preview:large" + b); // template ships as noindex (bare page); real catalog products are indexable
     html = setMetaTag(html, "name", "description", desc);
     html = setMetaTag(html, "property", "og:title", title);
     html = setMetaTag(html, "property", "og:description", desc);
@@ -194,6 +196,11 @@ app.get("/api/health", (req, res) => {
 
 // Unknown /api URLs get a JSON 404 (not an HTML page)
 app.use("/api", (req, res) => res.status(404).json({ message: "API route not found" }));
+
+// Any other unknown URL gets the branded 404 page (menu + links), with a real 404 status
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, "..", "404.html"));
+});
 
 // Central error handler: bad JSON, oversized uploads, unexpected crashes
 app.use((err, req, res, next) => {
