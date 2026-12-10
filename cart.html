@@ -988,6 +988,7 @@ function artTile(iconKey, tag){
 
 /* product catalogue data — loaded live from the backend (/api/products) */
 const CATALOG = {};
+let CATALOG_LOADED = false; /* only true when /api/products answered properly - a down backend must never wipe the cart */
 function mapProduct(doc){
   const finishes = doc.finishes || [];
   return {
@@ -1013,8 +1014,11 @@ function mapProduct(doc){
 async function loadCatalog(){
   try{
     const res = await fetch('/api/products');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
     const list = await res.json();
-    (list || []).forEach(doc => { CATALOG[doc.slug] = mapProduct(doc); });
+    if(!Array.isArray(list)) throw new Error('Bad product list');
+    list.forEach(doc => { CATALOG[doc.slug] = mapProduct(doc); });
+    CATALOG_LOADED = true;
   }catch(err){
     console.error('Failed to load products:', err);
   }
@@ -1102,7 +1106,35 @@ function buildWhatsAppLink(keys, qtyMap){
   if(waBtn) waBtn.href = 'https://wa.me/919024655202?text=' + msg;
 }
 
+/* products deleted / hidden in the admin must disappear from the cart too (otherwise a ghost "Product" row stays) */
+function adminSlugFromUrl(u){
+  const m = /product-detail\.html\?(.*)$/.exec(String(u || ''));
+  if(!m) return '';
+  const q = new URLSearchParams(m[1]);
+  return q.get('src') === 'catalog' ? '' : (q.get('id') || '');
+}
+function pruneGoneCartItems(){
+  if(!CATALOG_LOADED) return;
+  let meta = {};
+  try{ meta = JSON.parse(localStorage.getItem('koraaz_catalog_meta') || '{}'); }catch(e){}
+  const keys = getCart();
+  const keep = keys.filter(key => {
+    const { id } = parseCartKey(key);
+    if(CATALOG[id]) return true;               /* live admin product */
+    const m = meta[key];
+    if(!m) return false;                       /* nothing left to show it with = an admin product that is gone */
+    const slug = adminSlugFromUrl(m.url);
+    return !(slug && !CATALOG[slug]);          /* admin product added from the grid, now deleted / hidden */
+  });
+  if(keep.length === keys.length) return;
+  const qty = getQtyMap();
+  keys.filter(k => !keep.includes(k)).forEach(k => { delete qty[k]; delete meta[k]; });
+  setCart(keep); setQtyMap(qty);
+  try{ localStorage.setItem('koraaz_catalog_meta', JSON.stringify(meta)); }catch(e){}
+}
+
 function renderCart(){
+  pruneGoneCartItems();
   const keys = getCart();
   const qtyMap = getQtyMap();
   const empty = document.getElementById('cartEmpty');
@@ -1316,7 +1348,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   </div>
 </div>
 
-<script src="js/search-data.js?v=4"></script>
+<script src="js/search-data.js?v=4"></script><script src="js/live-catalog.js?v=1"></script>
 <script>
 (function(){
   var FALLBACK_SEARCH_INDEX = [

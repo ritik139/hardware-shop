@@ -9,6 +9,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
+<style>
+  .hint{font-size:0.78rem; color:var(--mute); margin:8px 0 0; line-height:1.5;}
+  .photo-box{display:flex; gap:20px; align-items:center; flex-wrap:wrap;}
+  .photo-preview{width:150px; height:150px; border-radius:14px; border:1px dashed var(--hairline-brass); background:var(--ink);
+    display:flex; align-items:center; justify-content:center; overflow:hidden; color:var(--mute-2); font-size:0.78rem; text-align:center; flex:none;}
+  .photo-preview img{width:100%; height:100%; object-fit:contain; background:#fff; display:block;}
+  .photo-actions{display:flex; flex-direction:column; gap:10px; align-items:flex-start; min-width:200px; flex:1;}
+  .photo-actions .btn{cursor:pointer;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; border:1px solid var(--hairline);
+    background:var(--ink); color:var(--bone-dim); font-size:0.82rem; font-weight:600; cursor:pointer; font-family:inherit;}
+  .chip i{width:14px; height:14px; border-radius:50%; display:inline-block; border:1px solid rgba(255,255,255,0.25);}
+  .chip.on{border-color:var(--brass); background:var(--brass-wash); color:var(--brass-light);}
+  details.more{margin-top:22px; border-top:1px solid var(--hairline); padding-top:16px;}
+  details.more summary{cursor:pointer; color:var(--brass-light); font-size:0.82rem; font-weight:700; list-style:none;}
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more[open] summary{margin-bottom:16px;}
+  .save-bar{margin-top:26px; padding-top:20px; border-top:1px solid var(--hairline); display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .save-bar .btn{padding:14px 30px; font-size:0.95rem;}
+  .done-card{display:none; max-width:680px; background:linear-gradient(155deg, var(--panel-2), var(--panel)); border:1px solid var(--hairline-brass);
+    border-radius:var(--radius-l); padding:34px 32px; text-align:center;}
+  .done-card h2{margin:0 0 8px; font-size:1.5rem;}
+  .done-card p{color:var(--bone-dim); margin:0 0 22px; font-size:0.92rem; line-height:1.6;}
+  .done-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  @media (max-width:760px){ .photo-preview{width:120px; height:120px;} .done-card{padding:26px 20px;} }
+</style>
 </head>
 <body>
   <div class="shell">
@@ -42,71 +68,87 @@
     <main class="main">
       <p class="eyebrow">Catalogue</p>
       <h1 id="formTitle">Add Product</h1>
-      <p class="subtitle">Fill in the details below by typing, or tap the <strong>mic icon</strong> beside any field to speak it in — in English or Hindi. Fields marked * are required.</p>
+      <p class="subtitle">Sirf <strong>photo, naam, category aur price</strong> bharna zaroori hai &mdash; baaki sab optional hai. Har box ke paas <strong>mic</strong> dabakar bol bhi sakte hain (English ya Hindi).</p>
       <div id="voiceLangToggle"></div>
 
-      <div class="form-card">
+      <div class="form-card" id="formCard">
         <form id="productForm">
-          <div class="form-section-label">Identity</div>
-          <div class="form-cols">
-            <div class="form-row">
-              <label>Title * <span>(e.g. M — 5001)</span></label>
-              <input type="text" name="title" required>
-            </div>
-            <div class="form-row">
-              <label>URL Slug * <span>(no spaces, e.g. m5001)</span></label>
-              <input type="text" name="slug" required>
-            </div>
-          </div>
-
-          <div class="form-cols">
-            <div class="form-row">
-              <label>Product Code *</label>
-              <input type="text" name="code" required>
-            </div>
-            <div class="form-row">
-              <label>Category *</label>
-              <input type="text" name="category" required placeholder="e.g. Category name">
+          <div class="form-section-label">1 &middot; Photo</div>
+          <div class="photo-box">
+            <div class="photo-preview" id="photoPreview"><span>Photo abhi nahi</span></div>
+            <div class="photo-actions">
+              <label class="btn btn-outline" for="imageFile">Photo chunein</label>
+              <input type="file" id="imageFile" name="imageFile" accept="image/*" hidden>
+              <button type="button" class="btn btn-outline" id="removePhotoBtn" style="display:none;">Photo hatayein</button>
+              <p class="hint">Mobile se seedhi photo le sakte hain. Photo apne aap square ho jaati hai (poori photo dikhti hai, kuch katta nahi) aur website par turant dikhti hai.</p>
             </div>
           </div>
 
-          <div class="form-section-label">Pricing &amp; Presentation</div>
-          <div class="form-cols">
-            <div class="form-row">
-              <label>Subtitle <span>(e.g. Full Brass · Set of 2)</span></label>
-              <input type="text" name="subText">
-            </div>
-            <div class="form-row">
-              <label>Price (₹) *</label>
-              <input type="number" name="price" min="0" required>
-            </div>
-          </div>
-
+          <div class="form-section-label">2 &middot; Details</div>
           <div class="form-row">
-            <label>Product Image</label>
-            <input type="file" name="imageFile" accept="image/*">
-            <img id="imgPreview" class="img-preview" style="display:none;">
+            <label>Product Name * <span>(e.g. Brass Capsule Tower Bolt)</span></label>
+            <input type="text" name="title" required maxlength="150" autocomplete="off">
+          </div>
+          <div class="form-cols">
+            <div class="form-row">
+              <label>Category * <span>(list se chunein ya naya likhein)</span></label>
+              <input type="text" name="category" required maxlength="150" list="categoryList" autocomplete="off" placeholder="e.g. Key Hole">
+              <datalist id="categoryList"></datalist>
+            </div>
+            <div class="form-row">
+              <label>Price (&#8377;) *</label>
+              <input type="number" name="price" min="0" required inputmode="numeric">
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Short description <span>(optional, e.g. Full Brass &middot; Set of 2)</span></label>
+            <input type="text" name="subText" maxlength="300" autocomplete="off">
           </div>
 
-          <div class="form-row">
-            <label>Show on website?</label>
+          <div class="form-section-label">3 &middot; Finishes <span style="text-transform:none; letter-spacing:0; color:var(--mute-2); font-weight:500;">(optional &mdash; tap karke chunein)</span></div>
+          <div class="chips" id="finishChips"></div>
+          <div class="form-row" style="margin-bottom:6px;"><div id="finishList"></div></div>
+          <button type="button" class="add-finish-btn" id="addFinishBtn">+ Koi aur finish</button>
+
+          <div class="form-section-label">4 &middot; Website par dikhana hai?</div>
+          <div class="form-row" style="margin-bottom:0;">
             <select name="isActive">
-              <option value="true">Yes — Live</option>
-              <option value="false">No — Hidden</option>
+              <option value="true">Haan &mdash; Live (sabko dikhega)</option>
+              <option value="false">Nahi &mdash; Hidden (abhi chhupa rakhein)</option>
             </select>
           </div>
 
-          <div class="form-section-label">Finishes</div>
-          <div class="form-row" style="margin-bottom:4px;">
-            <div id="finishList"></div>
-            <button type="button" class="add-finish-btn" id="addFinishBtn">+ Add finish</button>
-          </div>
+          <details class="more">
+            <summary>+ Aur options (zaroori nahi &mdash; apne aap ban jaate hain)</summary>
+            <div class="form-cols">
+              <div class="form-row">
+                <label>Product Code <span>(khali = naam jaisa)</span></label>
+                <input type="text" name="code" maxlength="150" autocomplete="off">
+              </div>
+              <div class="form-row">
+                <label>URL Slug <span>(khali = naam se auto)</span></label>
+                <input type="text" name="slug" maxlength="120" autocomplete="off">
+              </div>
+            </div>
+            <p class="hint" id="slugHint" style="margin-top:-6px;"></p>
+          </details>
 
-          <div style="margin-top:28px; padding-top:22px; border-top:1px solid var(--hairline);">
+          <div class="save-bar">
             <button type="submit" class="btn" id="saveBtn">Save Product</button>
-            <div class="form-status" id="formStatus"></div>
+            <a href="products.html" class="btn btn-outline">Cancel</a>
+            <div class="form-status" id="formStatus" style="margin:0;"></div>
           </div>
         </form>
+      </div>
+
+      <div class="done-card" id="doneCard">
+        <h2>&#10003; Product save ho gaya</h2>
+        <p id="doneText"></p>
+        <div class="done-actions">
+          <a class="btn" id="viewSiteBtn" href="/products.html" target="_blank" rel="noopener">Website par dekhein</a>
+          <a class="btn btn-outline" href="product-form.html">+ Ek aur product</a>
+          <a class="btn btn-outline" href="products.html">Saare products</a>
+        </div>
       </div>
     </main>
   </div>
@@ -118,180 +160,244 @@
     const productId = params.get('id');
     const form = document.getElementById('productForm');
     const finishList = document.getElementById('finishList');
-    const status = document.getElementById('formStatus');
-    let uploadedImageData = null;
+    const statusEl = document.getElementById('formStatus');
+    const saveBtn = document.getElementById('saveBtn');
+    const preview = document.getElementById('photoPreview');
+    const removeBtn = document.getElementById('removePhotoBtn');
+    let imageData = null;        // new photo picked in this session (base64)
+    let imageChanged = false;    // true only if the admin picked or removed a photo
+    let originalSlug = '';
 
-    function addFinishRow(name = '', color = '#c9a24b', code = '') {
+    /* categories already used on the website (suggestions only — a new name is fine too) */
+    const SITE_CATEGORIES = ['Brass Tower Bolt','Alu T-Bolt','Key Hole','Duck Hinges','SS Hinges','Rod Latch','SS Socket','SS Pane Lock','Key','Brass Pane Lock','Door Stopper','L Bat','Cam Bolt','Pivot','Flare Knob','Folding Bracket','Bracket','Orange Wheels Castor','Oval Socket','Glass Hinges','Door Eye','SS L Bracket','Mirror Cap','Mirror Holder','Floor Magnet','Lump Type & Flush Magnet','Table Chain','Rope Wire Chain','Flare Products','Chest Handle','Big Vaccum','BR Concealed Flat Lat','SS New Consil Socket'];
+    const QUICK_FINISHES = [
+      { name: 'Black', color: '#111111' }, { name: 'Rose Gold', color: '#b76e79' }, { name: 'Gold', color: '#c9a24b' },
+      { name: 'Antique', color: '#6b4f2a' }, { name: 'Silver (SSF)', color: '#c0c0c0' }
+    ];
+
+    function fillCategoryList(extra) {
+      const all = Array.from(new Set(SITE_CATEGORIES.concat(extra || []))).sort((a, b) => a.localeCompare(b));
+      document.getElementById('categoryList').innerHTML = all.map((c) => '<option value="' + escapeHtml(c) + '"></option>').join('');
+    }
+    fillCategoryList();
+
+    function setStatus(msg, kind) { statusEl.textContent = msg; statusEl.className = 'form-status' + (kind ? ' ' + kind : ''); }
+
+    /* ---------- photo ---------- */
+    function showPhoto(src) {
+      if (src) {
+        preview.innerHTML = '<img alt="Product photo">';
+        preview.firstChild.src = src;
+        removeBtn.style.display = '';
+      } else {
+        preview.innerHTML = '<span>Photo abhi nahi</span>';
+        removeBtn.style.display = 'none';
+      }
+    }
+    // EVERY photo becomes a square and NOTHING is cropped: the photo is centred on a square canvas and the spare
+    // space is filled with the photo's own edge colour (white if the edges are not one plain colour).
+    // So the website shows the whole product the same way on every page. Max 1200 px, high-quality WebP.
+    const SQUARE_MAX = 1200, QUALITY = 0.92;
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ img, url });
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
+        img.src = url;
+      });
+    }
+    // average colour of the photo's outer border, or null if the border is not (nearly) one plain colour
+    function edgeColor(canvas) {
+      const w = canvas.width, h = canvas.height, ctx = canvas.getContext('2d');
+      const t = Math.max(1, Math.min(4, Math.floor(Math.min(w, h) / 50)));
+      const px = [];
+      const take = (x, y, cw, ch) => { const d = ctx.getImageData(x, y, cw, ch).data; for (let i = 0; i < d.length; i += 4) px.push(d.slice(i, i + 4)); };
+      take(0, 0, w, t); take(0, h - t, w, t); take(0, 0, t, h); take(w - t, 0, t, h);
+      const solid = px.filter((p) => p[3] > 200);
+      if (!solid.length || solid.length < px.length * 0.9) return null; // transparent border
+      let r = 0, g = 0, b = 0;
+      solid.forEach((p) => { r += p[0]; g += p[1]; b += p[2]; });
+      r /= solid.length; g /= solid.length; b /= solid.length;
+      let v = 0;
+      solid.forEach((p) => { v += (p[0] - r) ** 2 + (p[1] - g) ** 2 + (p[2] - b) ** 2; });
+      if (Math.sqrt(v / solid.length / 3) > 14) return null; // busy / gradient edges -> plain white instead
+      return 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
+    }
+    async function squareImage(file) {
+      const { img, url } = await loadImage(file);
+      try {
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        if (!iw || !ih) throw new Error('size');
+        const side = Math.min(SQUARE_MAX, Math.max(iw, ih));          // never enlarge a small photo
+        const scale = side / Math.max(iw, ih);
+        const dw = Math.max(1, Math.round(iw * scale)), dh = Math.max(1, Math.round(ih * scale));
+        // shrink in steps of at most half: much sharper than one big jump
+        let src = img, sw = iw, sh = ih;
+        while (sw / 2 >= dw && sh / 2 >= dh) {
+          const c = document.createElement('canvas');
+          c.width = Math.round(sw / 2); c.height = Math.round(sh / 2);
+          const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+          x.drawImage(src, 0, 0, c.width, c.height);
+          src = c; sw = c.width; sh = c.height;
+        }
+        const part = document.createElement('canvas');
+        part.width = dw; part.height = dh;
+        const pctx = part.getContext('2d'); pctx.imageSmoothingQuality = 'high';
+        pctx.drawImage(src, 0, 0, dw, dh);
+        const fill = dw === dh ? '#ffffff' : (edgeColor(part) || '#ffffff');
+        const out = document.createElement('canvas');
+        out.width = side; out.height = side;
+        const octx = out.getContext('2d');
+        octx.fillStyle = fill; octx.fillRect(0, 0, side, side);
+        octx.drawImage(part, Math.round((side - dw) / 2), Math.round((side - dh) / 2));
+        let data = out.toDataURL('image/webp', QUALITY);
+        if (!data.startsWith('data:image/webp')) data = out.toDataURL('image/jpeg', 0.93); // browsers without WebP export
+        return data;
+      } finally { URL.revokeObjectURL(url); }
+    }
+    document.getElementById('imageFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      setStatus('Photo taiyaar ho rahi hai…');
+      let data;
+      try { data = await squareImage(file); }
+      catch (err) { setStatus('Ye photo khul nahi paayi — JPG, PNG ya WebP photo chunein.', 'error'); e.target.value = ''; return; }
+      if (data.length > 7000000) { setStatus('Photo bahut badi hai — kam size ki photo chunein.', 'error'); e.target.value = ''; return; }
+      imageData = data; imageChanged = true;
+      showPhoto(data);
+      setStatus('');
+    });
+    removeBtn.addEventListener('click', () => {
+      imageData = null; imageChanged = true;
+      document.getElementById('imageFile').value = '';
+      showPhoto('');
+    });
+
+    /* ---------- finishes ---------- */
+    function syncChips() {
+      const names = Array.from(finishList.querySelectorAll('.finish-name')).map((i) => i.value.trim().toLowerCase());
+      document.querySelectorAll('#finishChips .chip').forEach((c) => c.classList.toggle('on', names.includes(c.dataset.name.toLowerCase())));
+    }
+    function addFinishRow(name = '', color = '#c9a24b') {
       const row = document.createElement('div');
       row.className = 'finish-row';
       row.innerHTML = `
         <input type="text" placeholder="Finish name (e.g. Gold)" class="finish-name" value="${escapeHtml(name)}">
-        <input type="color" class="finish-color" value="${color}">
-        <button type="button" title="Remove">✕</button>
-      `;
-      row.querySelector('button').addEventListener('click', () => row.remove());
+        <input type="color" class="finish-color" value="${escapeHtml(color)}">
+        <button type="button" title="Hatayein">✕</button>`;
+      row.querySelector('button').addEventListener('click', () => { row.remove(); syncChips(); });
+      row.querySelector('.finish-name').addEventListener('input', syncChips);
       finishList.appendChild(row);
       KorrazVoice.attachFieldMic(row.querySelector('.finish-name'), { type: 'text' });
+      syncChips();
+      return row;
     }
-
+    const chipBox = document.getElementById('finishChips');
+    QUICK_FINISHES.forEach((f) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.name = f.name;
+      b.innerHTML = '<i style="background:' + f.color + '"></i>' + f.name;
+      b.addEventListener('click', () => {
+        const hit = Array.from(finishList.querySelectorAll('.finish-row')).find((r) => r.querySelector('.finish-name').value.trim().toLowerCase() === f.name.toLowerCase());
+        if (hit) { hit.remove(); syncChips(); } else addFinishRow(f.name, f.color);
+      });
+      chipBox.appendChild(b);
+    });
     document.getElementById('addFinishBtn').addEventListener('click', () => addFinishRow());
 
-    // Image upload -> shrink (max 1200px, WebP) -> base64 so it can be stored in MongoDB.
-    // A 4 MB phone photo becomes ~100-200 KB, so product pages load much faster.
-    const MAX_SIDE = 1200, QUALITY = 0.82;
-    function shrinkImage(file) {
-      return new Promise((resolve) => {
-        const fallback = () => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); };
-        if (!/^image\/(png|jpe?g|webp|bmp)$/i.test(file.type)) return fallback(); // gif/avif etc: keep as is
-        const url = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
-            const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
-            const c = document.createElement('canvas'); c.width = w; c.height = h;
-            c.getContext('2d').drawImage(img, 0, 0, w, h);
-            let out = c.toDataURL('image/webp', QUALITY);
-            if (!out.startsWith('data:image/webp')) out = c.toDataURL('image/jpeg', QUALITY); // very old browsers
-            URL.revokeObjectURL(url);
-            // only use the shrunk copy if it is really smaller than the original file
-            if (out.length * 0.75 < file.size) resolve(out); else fallback();
-          } catch (e) { fallback(); }
-        };
-        img.onerror = () => { URL.revokeObjectURL(url); fallback(); };
-        img.src = url;
-      });
-    }
-    document.querySelector('input[name="imageFile"]').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      uploadedImageData = await shrinkImage(file);
-      const preview = document.getElementById('imgPreview');
-      preview.src = uploadedImageData;
-      preview.style.display = 'block';
-    });
-
+    /* ---------- load (edit mode) ---------- */
     async function loadExistingProduct() {
-      if (!productId) {
-        addFinishRow(); // start with one empty row for a new product
-        return;
-      }
+      try {   // category suggestions from products already added in the admin
+        const all = await (await adminFetch('/api/products/admin/all')).json();
+        if (Array.isArray(all)) fillCategoryList(all.map((x) => x.category).filter(Boolean));
+      } catch (e) { /* suggestions are optional */ }
+
+      if (!productId) return;
       document.getElementById('formTitle').textContent = 'Edit Product';
-      const res = await adminFetch('/api/products/admin/all');
-      const products = await res.json();
-      const p = products.find((x) => x._id === productId);
-      if (!p) {
-        status.textContent = 'Product not found.';
-        status.className = 'form-status error';
-        return;
-      }
-
-      form.title.value = p.title || '';
-      form.slug.value = p.slug || '';
-      form.code.value = p.code || '';
-      form.category.value = p.category || '';
-      form.subText.value = p.subText || '';
-      form.price.value = p.price || '';
-      form.isActive.value = String(p.isActive);
-
-      if (p.image) {
-        uploadedImageData = p.image;
-        const preview = document.getElementById('imgPreview');
-        preview.src = p.image;
-        preview.style.display = 'block';
-      }
-
-      if (p.finishes && p.finishes.length) {
-        p.finishes.forEach((f) => addFinishRow(f.name, f.swatchColor, f.code));
-      } else {
-        addFinishRow();
-      }
+      saveBtn.textContent = 'Save Changes';
+      const res = await adminFetch('/api/products/admin/' + encodeURIComponent(productId));
+      if (!res.ok) { setStatus('Product nahi mila.', 'error'); saveBtn.disabled = true; return; }
+      const p = await res.json();
+      form.elements.title.value = p.title || '';
+      form.elements.category.value = p.category || '';
+      form.elements.price.value = (p.price === 0 || p.price) ? p.price : '';
+      form.elements.subText.value = p.subText || '';
+      form.elements.code.value = p.code || '';
+      form.elements.slug.value = p.slug || '';
+      form.elements.slug.readOnly = true;
+      originalSlug = p.slug || '';
+      document.getElementById('slugHint').textContent = 'Slug edit mein nahi badalta (cart / wishlist ke links na toote).';
+      form.elements.isActive.value = String(p.isActive);
+      if (p.image) showPhoto(p.image);
+      (p.finishes || []).forEach((f) => addFinishRow(f.name, f.swatchColor));
     }
 
+    /* ---------- save ---------- */
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      status.textContent = '';
-      status.className = 'form-status';
-      document.getElementById('saveBtn').disabled = true;
+      setStatus('');
+      saveBtn.disabled = true;
+      const oldLabel = saveBtn.textContent;
+      saveBtn.textContent = 'Saving…';
 
       const finishes = Array.from(finishList.querySelectorAll('.finish-row'))
-        .map((row) => ({
-          name: row.querySelector('.finish-name').value.trim(),
-          swatchColor: row.querySelector('.finish-color').value,
-        }))
+        .map((row) => ({ name: row.querySelector('.finish-name').value.trim(), swatchColor: row.querySelector('.finish-color').value }))
         .filter((f) => f.name);
 
       const payload = {
-        title: form.title.value.trim(),
-        slug: form.slug.value.trim().toLowerCase().replace(/\s+/g, '-'),
-        code: form.code.value.trim(),
-        category: form.category.value,
-        subText: form.subText.value.trim(),
-        price: Number(form.price.value),
-        isActive: form.isActive.value === 'true',
-        image: uploadedImageData,
+        title: form.elements.title.value.trim(),
+        category: form.elements.category.value.trim(),
+        code: form.elements.code.value.trim(),
+        subText: form.elements.subText.value.trim(),
+        price: Number(form.elements.price.value),
+        isActive: form.elements.isActive.value === 'true',
         finishes,
       };
+      if (imageChanged) payload.image = imageData;          // untouched photo is never re-sent
+      if (!productId && form.elements.slug.value.trim()) payload.slug = form.elements.slug.value.trim();
 
       try {
         const res = await adminFetch(
-          productId ? '/api/products/admin/' + productId : '/api/products/admin/create',
-          {
-            method: productId ? 'PUT' : 'POST',
-            body: JSON.stringify(payload),
-          }
+          productId ? '/api/products/admin/' + encodeURIComponent(productId) : '/api/products/admin/create',
+          { method: productId ? 'PUT' : 'POST', body: JSON.stringify(payload) }
         );
-        const data = await res.json();
-
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          status.textContent = data.message || 'Something went wrong';
-          status.className = 'form-status error';
-          document.getElementById('saveBtn').disabled = false;
+          setStatus(data.message || 'Kuch gadbad hui — dobara try karein.', 'error');
+          saveBtn.disabled = false; saveBtn.textContent = oldLabel;
           return;
         }
-
-        status.textContent = 'Saved! Redirecting…';
-        status.className = 'form-status success';
-        setTimeout(() => (window.location.href = 'products.html'), 700);
+        // success: show where to see it (changes are live on the website immediately)
+        document.getElementById('formCard').style.display = 'none';
+        document.getElementById('formTitle').textContent = productId ? 'Changes saved' : 'Product added';
+        const view = document.getElementById('viewSiteBtn');
+        if (data.isActive === false) {
+          document.getElementById('doneText').textContent = 'Ye product abhi Hidden hai, isliye website par nahi dikhega. Jab dikhana ho, products list mein "Show" dabayein.';
+          view.style.display = 'none';
+        } else {
+          document.getElementById('doneText').textContent = 'Website par turant dikh raha hai. Dekhne ke liye neeche button dabayein (page refresh karna pad sakta hai).';
+          view.href = '/products.html?cat=' + encodeURIComponent(data.category || '');
+        }
+        window.scrollTo(0, 0);
+        document.getElementById('doneCard').style.display = 'block';
       } catch (err) {
-        status.textContent = 'Server error — please try again.';
-        status.className = 'form-status error';
-        document.getElementById('saveBtn').disabled = false;
+        setStatus('Server se connection nahi hua — dobara try karein.', 'error');
+        saveBtn.disabled = false; saveBtn.textContent = oldLabel;
       }
     });
 
-    // ===== Voice: English/Hindi switch (shared by every mic on this page) =====
+    // ===== Voice =====
     KorrazVoice.mountLanguageToggle(document.getElementById('voiceLangToggle'));
-
-    // ===== Voice: every field gets its own mic button, fed straight into that field =====
     KorrazVoice.initFieldVoice(form, {
-      title: 'text',
-      slug: 'slug',
-      code: 'text',
-      category: 'text',
-      subText: 'text',
-      price: 'price',
-      isActive: 'select-yesno',
+      title: 'text', slug: 'slug', code: 'text', category: 'text', subText: 'text', price: 'price', isActive: 'select-yesno',
     });
-
-    // For a new product, keep the slug in sync with the title until the admin
-    // types/speaks their own slug. Existing products keep their saved slug.
-    form.title.addEventListener('input', () => {
-      if (!productId && !form.slug.dataset.touched) {
-        form.slug.value = form.title.value.toLowerCase().replace(/\s+/g, '-');
-      }
-    });
-    form.slug.addEventListener('input', () => { form.slug.dataset.touched = '1'; });
 
     (async function () {
       await requireAdminAuth();
       initSidebar('products');
-      loadExistingProduct();
-
-      // Coming from "Add by Voice" on the products list — start speaking the title right away
-      if (params.get('voice') === '1') {
-        setTimeout(() => KorrazVoice.triggerMic(form.title), 250);
-      }
+      await loadExistingProduct();
+      if (params.get('voice') === '1') setTimeout(() => KorrazVoice.triggerMic(form.elements.title), 250);
     })();
   </script>
 </body>

@@ -82,6 +82,8 @@
 
         const cards = document.querySelectorAll('#statGrid .stat-card .num');
         cards[0].textContent = products.length;
+        const liveCount = products.filter((p) => p.isActive).length;
+        cards[0].nextElementSibling.textContent = 'Total Products (' + liveCount + ' live, ' + (products.length - liveCount) + ' hidden)';
         cards[1].textContent = enquiries.length;
         cards[2].textContent = newCount;
 

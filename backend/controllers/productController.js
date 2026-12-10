@@ -54,7 +54,7 @@ function readProductFields(body, { isCreate }) {
   const fields = {};
   const b = body || {};
 
-  for (const key of ["title", "code", "category"]) {
+  for (const key of ["title", "category"]) {
     if (b[key] !== undefined || isCreate) {
       const v = text(b[key], 150);
       if (!v) return { error: `${key} is required` };
@@ -62,13 +62,23 @@ function readProductFields(body, { isCreate }) {
     }
   }
 
+  // Product code is optional for the admin: empty = same as the title
+  if (b.code !== undefined || isCreate) {
+    const code = text(b.code, 150) || fields.title || text(b.title, 150);
+    if (!code) return { error: "code is required" };
+    fields.code = code;
+  }
+
   if (b.slug !== undefined || isCreate) {
-    // new products: tidy the slug automatically; existing products: keep the saved slug exactly (cart/wishlist use it)
-    const slug = isCreate ? makeSlug(b.slug) : text(b.slug, 120);
+    // new products: build the slug automatically (from slug, else title/code) so the admin never has to type one;
+    // existing products: keep the saved slug exactly (cart/wishlist use it)
+    let slug = isCreate ? makeSlug(b.slug) || makeSlug(b.title) || makeSlug(b.code) : text(b.slug, 120);
+    if (isCreate && !slug) slug = "product-" + Date.now().toString(36); // e.g. a Hindi-only title
     if (!slug || /[\s"'<>&?#/\\]/.test(slug)) {
       return { error: "Slug is required and cannot contain spaces or characters like \" ' < > & ? # /" };
     }
     fields.slug = slug;
+    fields.slugWasTyped = isCreate && !!makeSlug(b.slug);
   }
 
   if (b.price !== undefined || isCreate) {
@@ -117,16 +127,16 @@ const LIST_CACHE_MAX_KEYS = 50;
 const listCache = new Map(); // category ("" = all) -> { body, expires }
 const clearProductCache = () => listCache.clear();
 
-const imageUrl = (p) =>
-  "/api/products/image/" + p._id + "?v=" + (p.updatedAt ? new Date(p.updatedAt).getTime() : 0);
+const imageUrl = (p, base = "/api/products/image/") =>
+  base + p._id + "?v=" + (p.updatedAt ? new Date(p.updatedAt).getTime() : 0);
 
 // swaps an uploaded (base64) photo for its small URL; real links / site paths are left alone
-function toPublic(p) {
-  if (typeof p.image === "string" && SERVABLE_IMAGE.test(p.image.slice(0, 40))) p.image = imageUrl(p);
+function toPublic(p, base) {
+  if (typeof p.image === "string" && SERVABLE_IMAGE.test(p.image.slice(0, 40))) p.image = imageUrl(p, base);
   return p;
 }
 
-async function loadPublicProducts(filter) {
+async function loadPublicProducts(filter, base) {
   try {
     // The database itself checks "is this photo base64?" and does NOT send the big text over the network.
     const rows = await Product.aggregate([
@@ -147,7 +157,7 @@ async function loadPublicProducts(filter) {
       { $project: { __v: 0 } },
     ]);
     for (const p of rows) {
-      if (p.isData) p.image = imageUrl(p);
+      if (p.isData) p.image = imageUrl(p, base);
       delete p.isData;
     }
     return rows;
@@ -155,7 +165,7 @@ async function loadPublicProducts(filter) {
     // never let an optimisation break the shop: fall back to the plain query
     console.warn("Product list fast-path failed, using plain query:", err.message);
     const rows = await Product.find(filter).select("-__v").sort({ createdAt: -1 }).lean();
-    return rows.map(toPublic);
+    return rows.map((p) => toPublic(p, base));
   }
 }
 
@@ -177,7 +187,7 @@ async function getAllProducts(req, res) {
       }
     }
     // short browser/CDN cache + ETag (Express adds it) so repeat visits get a tiny 304 reply
-    res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+    res.set("Cache-Control", "no-cache"); // always re-check (tiny 304 reply if unchanged) so admin changes show instantly
     res.type("application/json").send(body);
   } catch (err) {
     console.error("getAllProducts error:", err.message);
@@ -185,32 +195,40 @@ async function getAllProducts(req, res) {
   }
 }
 
-// GET /api/products/image/:id  (public — serves an uploaded product photo as a real image file)
-async function getProductImage(req, res) {
-  try {
-    if (!isObjectId(req.params.id)) return res.status(404).end();
-    const p = await Product.findOne({ _id: req.params.id, isActive: true }).select("image").lean();
-    const m = p && typeof p.image === "string" && SERVABLE_IMAGE.exec(p.image.slice(0, 40));
-    if (!m) return res.status(404).end();
-    res.set({
-      "Content-Type": m[1].toLowerCase(),
-      // the URL changes (?v=) whenever the product is edited, so it is safe to cache for a year
-      "Cache-Control": "public, max-age=31536000, immutable",
-      "X-Content-Type-Options": "nosniff",
-    });
-    res.send(Buffer.from(p.image.slice(m[0].length), "base64"));
-  } catch (err) {
-    console.error("getProductImage error:", err.message);
-    res.status(500).end();
-  }
+// Serves an uploaded product photo as a real image file (public = live products only, admin = also hidden ones)
+function makeImageHandler(adminView) {
+  return async function (req, res) {
+    try {
+      if (!isObjectId(req.params.id)) return res.status(404).end();
+      const q = { _id: req.params.id };
+      if (!adminView) q.isActive = true;
+      const p = await Product.findOne(q).select("image").lean();
+      const m = p && typeof p.image === "string" && SERVABLE_IMAGE.exec(p.image.slice(0, 40));
+      if (!m) return res.status(404).end();
+      res.set({
+        "Content-Type": m[1].toLowerCase(),
+        // the URL changes (?v=) whenever the product is edited, so it is safe to cache for a year
+        "Cache-Control": adminView ? "private, max-age=31536000, immutable" : "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
+      });
+      res.send(Buffer.from(p.image.slice(m[0].length), "base64"));
+    } catch (err) {
+      console.error("getProductImage error:", err.message);
+      res.status(500).end();
+    }
+  };
 }
+// GET /api/products/image/:id  (public)
+const getProductImage = makeImageHandler(false);
+// GET /api/products/admin/image/:id  (admin — works for hidden products too)
+const getProductImageAdmin = makeImageHandler(true);
 
 // GET /api/products/:slug  (public — used by product detail page)
 async function getProductBySlug(req, res) {
   try {
     const product = await Product.findOne({ slug: req.params.slug, isActive: true }).select("-__v").lean();
     if (!product) return res.status(404).json({ message: "Product not found" });
-    res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+    res.set("Cache-Control", "no-cache"); // always re-check (tiny 304 reply if unchanged) so admin changes show instantly
     res.json(toPublic(product));
   } catch (err) {
     console.error("getProductBySlug error:", err.message);
@@ -219,13 +237,26 @@ async function getProductBySlug(req, res) {
 }
 
 // GET /api/products/admin/all  (admin — includes inactive/hidden products too)
-// Full data (including the base64 photo) because the admin edit form re-saves it.
+// Photos come as small image links (not 1-5 MB of base64 each), so the admin pages open fast.
+const ADMIN_IMG = "/api/products/admin/image/";
 async function getAllProductsAdmin(req, res) {
   try {
-    const products = await Product.find().sort({ createdAt: -1 }).lean();
-    res.json(products);
+    res.json(await loadPublicProducts({}, ADMIN_IMG));
   } catch (err) {
     console.error("getAllProductsAdmin error:", err.message);
+    res.status(500).json({ message: "Server error" });
+  }
+}
+
+// GET /api/products/admin/:id  (admin — one product for the edit form)
+async function getProductAdminById(req, res) {
+  try {
+    if (!isObjectId(req.params.id)) return res.status(404).json({ message: "Product not found" });
+    const p = await Product.findById(req.params.id).select("-__v").lean();
+    if (!p) return res.status(404).json({ message: "Product not found" });
+    res.json(toPublic(p, ADMIN_IMG));
+  } catch (err) {
+    console.error("getProductAdminById error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 }
@@ -236,14 +267,22 @@ async function createProduct(req, res) {
     const { error, fields } = readProductFields(req.body, { isCreate: true });
     if (error) return res.status(400).json({ message: error });
 
-    const existing = await Product.findOne({ slug: fields.slug }).select("_id").lean();
-    if (existing) {
-      return res.status(409).json({ message: "A product with this slug already exists" });
+    const typed = fields.slugWasTyped;
+    delete fields.slugWasTyped;
+    if (typed) {
+      const existing = await Product.findOne({ slug: fields.slug }).select("_id").lean();
+      if (existing) {
+        return res.status(409).json({ message: "A product with this slug already exists" });
+      }
+    } else {
+      // automatic slug: add -2, -3 ... if the same name was used before
+      const base = fields.slug;
+      for (let n = 2; n < 50 && (await Product.exists({ slug: fields.slug })); n++) fields.slug = base + "-" + n;
     }
 
     const product = await Product.create(fields);
     clearProductCache();
-    res.status(201).json(product);
+    res.status(201).json(toPublic(product.toObject(), ADMIN_IMG));
   } catch (err) {
     if (err.code === 11000) {
       return res.status(409).json({ message: "A product with this slug already exists" });
@@ -262,6 +301,7 @@ async function updateProduct(req, res) {
 
     const { error, fields } = readProductFields(req.body, { isCreate: false });
     if (error) return res.status(400).json({ message: error });
+    delete fields.slugWasTyped;
     if (Object.keys(fields).length === 0) {
       return res.status(400).json({ message: "Nothing to update" });
     }
@@ -278,7 +318,7 @@ async function updateProduct(req, res) {
     );
     if (!product) return res.status(404).json({ message: "Product not found" });
     clearProductCache();
-    res.json(product);
+    res.json(toPublic(product.toObject(), ADMIN_IMG));
   } catch (err) {
     if (err.code === 11000) {
       return res.status(409).json({ message: "A product with this slug already exists" });
@@ -307,8 +347,10 @@ async function deleteProduct(req, res) {
 module.exports = {
   getAllProducts,
   getProductImage,
+  getProductImageAdmin,
   getProductBySlug,
   getAllProductsAdmin,
+  getProductAdminById,
   createProduct,
   updateProduct,
   deleteProduct,

@@ -58,6 +58,10 @@
         </div>
       </div>
 
+      <div style="margin:0 0 14px; max-width:420px;">
+        <input type="search" id="searchBox" placeholder="Product dhundhein (naam, code ya category)…" autocomplete="off"
+          style="width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--hairline); background:var(--ink); color:var(--bone); font-size:0.9rem; font-family:inherit;">
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -73,42 +77,77 @@
 
   <script src="admin.js"></script>
   <script>
-    async function loadProducts() {
-      const res = await adminFetch('/api/products/admin/all');
-      const products = await res.json();
-      const tbody = document.getElementById('productsBody');
+    let allProducts = [];
 
-      if (products.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No products yet. Click "Add Product" to create one.</td></tr>';
+    function render() {
+      const tbody = document.getElementById('productsBody');
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const list = q
+        ? allProducts.filter((p) => [p.title, p.code, p.category].some((v) => String(v || '').toLowerCase().includes(q)))
+        : allProducts;
+
+      if (allProducts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Abhi koi product nahi. "Add Product" dabakar pehla product jodein.</td></tr>';
+        return;
+      }
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Koi product nahi mila.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = products
-        .map(
-          (p) => `
+      tbody.innerHTML = list.map((p) => `
         <tr>
-          <td>${p.image ? `<img src="${p.image}" alt="" style="width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--hairline);">` : ''}</td>
+          <td>${p.image ? `<img src="${escapeHtml(p.image)}" alt="" loading="lazy" style="width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--hairline);">` : ''}</td>
           <td>${escapeHtml(p.title)}</td>
           <td>${escapeHtml(p.code)}</td>
           <td>${escapeHtml(p.category)}</td>
-          <td>₹${p.price}</td>
+          <td>₹${Number(p.price || 0).toLocaleString('en-IN')}</td>
           <td>${p.isActive ? '<span class="badge badge-new">Live</span>' : '<span class="badge badge-seen">Hidden</span>'}</td>
           <td class="row-actions">
-            <a href="product-form.html?id=${p._id}">Edit</a>
-            <button class="danger" data-id="${p._id}" data-name="${escapeHtml(p.title)}">Delete</button>
+            <a href="product-form.html?id=${encodeURIComponent(p._id)}">Edit</a>
+            <button type="button" data-toggle="${escapeHtml(p._id)}">${p.isActive ? 'Hide' : 'Show'}</button>
+            ${p.isActive ? `<a href="/product-detail.html?id=${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">View</a>` : ''}
+            <button type="button" class="danger" data-id="${escapeHtml(p._id)}" data-name="${escapeHtml(p.title)}">Delete</button>
           </td>
-        </tr>`
-        )
-        .join('');
+        </tr>`).join('');
+
+      tbody.querySelectorAll('button[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const p = allProducts.find((x) => x._id === btn.dataset.toggle);
+          if (!p) return;
+          btn.disabled = true;
+          const res = await adminFetch('/api/products/admin/' + encodeURIComponent(p._id), {
+            method: 'PUT', body: JSON.stringify({ isActive: !p.isActive }),
+          });
+          if (res.ok) p.isActive = !p.isActive; else alert('Update nahi ho paya — dobara try karein.');
+          render();
+        });
+      });
 
       tbody.querySelectorAll('button.danger').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          if (!confirm(`Delete "${btn.dataset.name}"? This cannot be undone.`)) return;
-          await adminFetch('/api/products/admin/' + btn.dataset.id, { method: 'DELETE' });
-          loadProducts();
+          if (!confirm(`"${btn.dataset.name}" delete karna hai? Ye wapas nahi aayega.`)) return;
+          const res = await adminFetch('/api/products/admin/' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
+          if (!res.ok) { alert('Delete nahi ho paya — dobara try karein.'); return; }
+          allProducts = allProducts.filter((x) => x._id !== btn.dataset.id);
+          render();
         });
       });
     }
+
+    async function loadProducts() {
+      const tbody = document.getElementById('productsBody');
+      try {
+        const res = await adminFetch('/api/products/admin/all');
+        if (!res.ok) throw new Error('bad status');
+        allProducts = await res.json();
+        render();
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Products load nahi ho paye. Page refresh karke dekhein.</td></tr>';
+      }
+    }
+
+    document.getElementById('searchBox').addEventListener('input', render);
 
     (async function () {
       await requireAdminAuth();

@@ -1518,6 +1518,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
 
   /* product catalogue data — loaded live from the backend (/api/products) */
   const CATALOG = {};
+  let CATALOG_OK = false; /* true only when /api/products answered properly, so a down backend is never mistaken for "product deleted" */
   function mapProduct(doc){
     const finishes = doc.finishes || [];
     return {
@@ -1546,8 +1547,11 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
       const timeoutId = setTimeout(() => controller.abort(), 8000); // don't hang forever if the backend is slow/down
       const res = await fetch('/api/products', { signal: controller.signal });
       clearTimeout(timeoutId);
+      if(!res.ok) throw new Error('HTTP ' + res.status);
       const list = await res.json();
-      (list || []).forEach(doc => { CATALOG[doc.slug] = mapProduct(doc); });
+      if(!Array.isArray(list)) throw new Error('Bad product list');
+      list.forEach(doc => { CATALOG[doc.slug] = mapProduct(doc); });
+      CATALOG_OK = true;
     }catch(err){
       console.error('Failed to load products:', err);
     }
@@ -1561,7 +1565,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
       const hex = getColorHex(rawNames[i]) || c;
       return `<span class="pd-swatch-item${i===0?' active':''}"><button class="pd-swatch${i===0?' active':''}" style="background:${hex}" data-name="${name}" aria-label="${name}"></button><span class="pd-swatch-name">${shownNames[i]}</span></span>`;
     }).join('');
-    document.getElementById('pdFinishName').textContent = '— ' + (shownNames[0] || '');
+    document.getElementById('pdFinishName').textContent = shownNames[0] ? '— ' + shownNames[0] : '';
     collapseList(wrap, Array.from(wrap.querySelectorAll('.pd-swatch-item')), 'swatch');
     wrap.querySelectorAll('.pd-swatch').forEach(s => {
       s.addEventListener('click', () => {
@@ -2437,6 +2441,28 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     syncSiblingCardStates();
   }
 
+  /* a product that was deleted (or hidden) in the admin: its old link must NOT show some other product */
+  function showProductGone(){
+    setRobots('noindex, follow');
+    document.title = 'Product not available | Korraz';
+    const sec = document.querySelector('.pd-section');
+    if(sec) sec.style.display = 'none';
+    const rel = document.getElementById('pdRelatedSection');
+    if(rel) rel.style.display = 'none';
+    const crumb = document.getElementById('pdBreadcrumbCurrent');
+    if(crumb) crumb.textContent = 'Not available';
+    if(!document.getElementById('pdGone') && sec){
+      const box = document.createElement('section');
+      box.id = 'pdGone';
+      box.innerHTML = '<div class="wrap" style="text-align:center;padding:90px 20px 110px;">' +
+        '<h1 style="font-size:1.8rem;margin:0 0 12px;">This product is no longer available</h1>' +
+        '<p style="margin:0 0 26px;opacity:.75;">It may have been removed or is temporarily hidden. You can browse our other products.</p>' +
+        '<a href="products.html" style="display:inline-block;padding:13px 26px;border-radius:8px;background:var(--brass);color:#fff;font-weight:700;text-decoration:none;">Browse all products</a>' +
+        '</div>';
+      sec.parentNode.insertBefore(box, sec.nextSibling);
+    }
+  }
+
   function loadProduct(){
     const params = new URLSearchParams(window.location.search);
     if(params.get('src') === 'catalog'){
@@ -2448,6 +2474,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     if(id && !CATALOG[id]){
       const fromIndex = resolveCatalogItemById(id);
       if(fromIndex){ setRobots('index, follow, max-image-preview:large'); renderCatalogProduct(fromIndex); return; }
+      if(CATALOG_OK){ showProductGone(); return; } /* backend is fine but this id is not live: deleted or hidden */
     }
     const product = CATALOG[id] || Object.values(CATALOG)[0];
     if(!product){ setRobots('noindex, follow'); document.title = 'Product not found | Korraz'; return; }
@@ -2465,7 +2492,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     document.getElementById('pdBreadcrumbCurrent').textContent = product.title;
     document.getElementById('pdEyebrow').textContent = product.eyebrow;
     document.getElementById('pdTitle').textContent = product.title;
-    document.getElementById('pdSub').textContent = product.sub + ' · Available in ' + product.swatches.length + ' finishes';
+    document.getElementById('pdSub').textContent = product.swatches.length ? [product.sub, 'Available in ' + product.swatches.length + (product.swatches.length === 1 ? ' finish' : ' finishes')].filter(Boolean).join(' · ') : product.sub;
     document.getElementById('pdPrice').textContent = product.price;
     document.querySelector('.pd-price-unit').textContent = product.unit;
     document.getElementById('pdDesc').textContent = product.desc;
@@ -3089,7 +3116,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
   </div>
 </div>
 
-<script src="js/search-data.js?v=4"></script>
+<script src="js/search-data.js?v=4"></script><script src="js/live-catalog.js?v=1"></script>
 <script>
 (function(){
   var FALLBACK_SEARCH_INDEX = [

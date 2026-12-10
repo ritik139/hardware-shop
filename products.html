@@ -1428,7 +1428,7 @@ const PRODUCTS = [
   {name:'BR Concealed Flat Lat', sub:'Brass concealed flat latch', count:1, icon:'bolt', parent:'Bolts & Latches', img:'images/catalog-demo/brass conceld flat lat/brass conceled flattype1.jpg'},
   {name:'SS New Consil Socket', sub:'Heavy duty stainless steel consil socket', count:1, icon:'socket', parent:'Brackets', img:'images/catalog-demo/ss rod consil/1ssrodconsilmain.jpg'}
 ];
-const TOTAL_PRODUCTS = PRODUCTS.length;
+let TOTAL_PRODUCTS = PRODUCTS.length;
 (function(){ var hl = document.getElementById('heroLines'); if (hl) hl.textContent = TOTAL_PRODUCTS; })();
 
 /* =========================================================
@@ -1765,7 +1765,7 @@ let searchCats = null, searchTermShown = '', searchMiss = '';
 window.applyProductSearch = function(term, matches){
   const cats = new Set();
   (matches || []).forEach(it => {
-    try{ const c = new URL(it.url, window.location.href).searchParams.get('cat'); if(c) cats.add(c); }catch(e){}
+    try{ const c = it.cat || new URL(it.url, window.location.href).searchParams.get('cat'); if(c) cats.add(c); }catch(e){}
   });
   const known = new Set(PRODUCTS.map(p => p.name));
   const valid = [...cats].filter(c => known.has(c));
@@ -1773,7 +1773,7 @@ window.applyProductSearch = function(term, matches){
   if(!valid.length){ /* nothing matched: keep the full list but say so */
     searchMiss = term; visibleCount = LOAD_STEP; renderProductGrid(); return;
   }
-  searchCats = new Set(valid); searchTermShown = term;
+  searchCats = new Set(valid); searchTermShown = term; searchMiss = '';
   activeCategory = null; visibleCount = LOAD_STEP;
   const robots = document.querySelector('meta[name="robots"]');
   if(robots) robots.setAttribute('content', 'noindex, follow'); /* search result pages should not be indexed */
@@ -1848,6 +1848,8 @@ function itemId(categoryName, name){
    entirely. No per-image JS or per-product CSS is needed. */
 
 function catalogItemUrl(categoryName, item){
+  /* products added from the admin panel open their own live page (price, finishes, photo come from the database) */
+  if(item && item.adminSlug) return 'product-detail.html?id=' + encodeURIComponent(item.adminSlug);
   const params = new URLSearchParams();
   params.set('src', 'catalog');
   params.set('cat', categoryName);
@@ -2008,6 +2010,8 @@ document.getElementById('loadMoreBtn').addEventListener('click', function(){
   renderProductGrid();
 });
 
+/* remember ?cat= before the first render cleans the address bar (needed for categories that only exist in the admin panel) */
+const WANTED_CAT = new URLSearchParams(window.location.search).get('cat');
 /* demo convenience only: ?cat=Brass%20Tower%20Bolt pre-opens a category on load */
 (() => {
   const preCat = new URLSearchParams(window.location.search).get('cat');
@@ -2135,6 +2139,88 @@ document.addEventListener('click', (e) => {
     renderMobileCatBar();
     renderMobileCatGrid();
   };
+})();
+
+/* ---------------- LIVE products from the admin panel ----------------
+   The categories above are fixed in this file. Anything added / edited / hidden in the
+   admin panel is fetched here and merged in, so it shows on this page immediately —
+   inside its category (same name) or as a new category if the name is new. */
+(function(){
+  const norm = (v) => String(v || '').trim().toLowerCase();
+
+  /* keep the admin item's link (?id=slug) when a category's cards are built */
+  const baseGenerate = generateCategoryItems;
+  generateCategoryItems = function(cat){
+    const out = baseGenerate(cat);
+    const entry = CATALOG[cat.name];
+    if(entry && Array.isArray(entry.items)){
+      out.forEach((o, i) => { const it = entry.items[i]; if(it && typeof it === 'object' && it.adminSlug) o.adminSlug = it.adminSlug; });
+    }
+    return out;
+  };
+
+  function applyLive(list){
+    if(!Array.isArray(list) || !list.length) return false;
+    let changed = false;
+    /* oldest first + unshift = the newest admin product ends up FIRST in its category (visible without "Load more") */
+    list.slice().reverse().forEach(doc => {
+      const cat = String(doc.category || '').trim();
+      if(!cat || !doc.title || !doc.slug) return;
+      let product = PRODUCTS.find(p => norm(p.name) === norm(cat));
+      if(!product){
+        product = { name: cat, sub: 'Latest additions', count: 0, icon: 'bracket', parent: '', img: doc.image || '' };
+        PRODUCTS.push(product);
+      }
+      let entry = CATALOG[product.name];
+      if(!entry){
+        entry = CATALOG[product.name] = { type: 'items', items: product.count ? [{ name: product.name, img: product.img }] : [] };
+      } else if(entry.type === 'sizes'){
+        /* a one-product-with-sizes category becomes a category with that product + the new one */
+        const first = Object.assign({}, entry);
+        delete first.type; delete first.note;
+        first.name = product.name; first.sub = entry.note || product.sub;
+        CATALOG[product.name] = entry = { type: 'items-sizes', img: entry.img, items: [first] };
+      }
+      if(entry.items.some(it => it && it.adminSlug === doc.slug)) return;
+      const finishNames = (doc.finishes || []).map(f => f && f.name).filter(Boolean);
+      const item = { name: doc.title, adminSlug: doc.slug };
+      if(doc.subText) item.sub = doc.subText;
+      if(doc.image){ item.img = doc.image; item.images = [doc.image]; }
+      if(finishNames.length){ item.colors = finishNames; item.colorLabel = 'Finish'; }
+      entry.items.unshift(item);
+      product.count = entry.items.length;
+      if(!product.img && doc.image) product.img = doc.image;
+      changed = true;
+    });
+    if(!changed) return false;
+
+    /* a category whose only product is an admin product: its card opens that product directly */
+    PRODUCTS.forEach(p => {
+      const e = CATALOG[p.name];
+      if(e && e.items && e.items.length === 1 && e.items[0].adminSlug){ p.adminSlug = e.items[0].adminSlug; if(e.items[0].img) p.img = e.items[0].img; }
+    });
+    CATEGORIES.length = 0;
+    PRODUCTS.forEach(p => CATEGORIES.push({ name: p.name, count: p.count, icon: CAT_ICONS[p.icon] || CAT_ICONS.bracket }));
+    TOTAL_PRODUCTS = PRODUCTS.length;
+    const hl = document.getElementById('heroLines'); if(hl) hl.textContent = TOTAL_PRODUCTS;
+    return true;
+  }
+
+  new Promise(res => { /* wait until the page is parsed, so js/live-catalog.js (loaded further down) has started its request and added the products to the search */
+    const go = () => res(window.KORRAZ_LIVE_PROMISE || fetch('/api/products', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []));
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+  })
+    .then(list => {
+      if(!applyLive(list)) return;
+      if(WANTED_CAT && !activeCategory){
+        const hit = PRODUCTS.find(p => norm(p.name) === norm(WANTED_CAT));
+        if(hit) activeCategory = hit.name;
+      }
+      renderSidebar();          /* also refreshes the mobile category bar */
+      renderProductGrid();
+      if(window.__korrazRerunQ) window.__korrazRerunQ(); /* products.html?q=... : admin products are known now, search again */
+    })
+    .catch(() => { /* backend not reachable: the fixed catalogue above still works */ });
 })();
 
 /* product data will be loaded here */
@@ -2365,7 +2451,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   </div>
 </div>
 
-<script src="js/search-data.js?v=4"></script>
+<script src="js/search-data.js?v=4"></script><script src="js/live-catalog.js?v=1"></script>
 <script>
 (function(){
   var FALLBACK_SEARCH_INDEX = [
@@ -2698,6 +2784,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   if(qParam && window.applyProductSearch){
     window.applyProductSearch(qParam, allMatches(qParam));
     if(navInput){ navInput.value = qParam; if(navClear) navClear.classList.add('show'); }
+    window.__korrazRerunQ = function(){ window.applyProductSearch(qParam, allMatches(qParam)); };
   }
 
   renderChips();

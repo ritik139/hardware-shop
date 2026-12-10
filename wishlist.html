@@ -1126,7 +1126,15 @@ function renderWishlist(){
      to render — so the header badge count matches what's actually shown below */
   /* if the backend didn't answer (offline / slow / server asleep) keep every saved id — dropping
      them here would wipe the person's wishlist for good; they just aren't drawn until it loads */
-  const validIds = CATALOG_LOADED ? ids.filter(id => CATALOG[id] || meta[id]) : ids;
+  /* a grid-added admin product that has since been deleted / hidden keeps its old snapshot in meta - treat it as gone */
+  const adminGone = (m) => {
+    const mm = /product-detail\.html\?(.*)$/.exec(String((m && m.url) || ''));
+    if(!mm) return false;
+    const q = new URLSearchParams(mm[1]);
+    const slug = q.get('src') === 'catalog' ? '' : (q.get('id') || '');
+    return !!slug && !CATALOG[slug];
+  };
+  const validIds = CATALOG_LOADED ? ids.filter(id => CATALOG[id] || (meta[id] && !adminGone(meta[id]))) : ids;
   if(validIds.length !== ids.length){
     setWishlist(validIds);
     ids = validIds;
@@ -1271,7 +1279,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   </div>
 </div>
 
-<script src="js/search-data.js?v=4"></script>
+<script src="js/search-data.js?v=4"></script><script src="js/live-catalog.js?v=1"></script>
 <script>
 (function(){
   var FALLBACK_SEARCH_INDEX = [

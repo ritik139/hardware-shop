@@ -1301,7 +1301,7 @@ function renderCollections(){
     const items = c.ranges.reduce((n, r) => n + r.count, 0);
     const cards = c.ranges.map(r => `
       <a class="rcard" href="products.html?cat=${encodeURIComponent(r.name)}">
-        <div class="rcard-media"><img src="${kImg(r.img,640)}" srcset="${kSet(r.img)}" sizes="(max-width: 480px) 50vw, 640px" alt="${escHtml(r.name)} — Korraz ${escHtml(c.name)}" loading="lazy" decoding="async"></div>
+        <div class="rcard-media">${r.img ? `<img src="${kImg(r.img,640)}" srcset="${kSet(r.img)}" sizes="(max-width: 480px) 50vw, 640px" alt="${escHtml(r.name)} — Korraz ${escHtml(c.name)}" loading="lazy" decoding="async">` : ''}</div>
         <div class="rcard-body">
           <div>
             <h3>${escHtml(r.name)}</h3>
@@ -1326,6 +1326,35 @@ function renderCollections(){
 
 renderCollections();
 updateBadges();
+
+/* ---------------- LIVE products from the admin panel ----------------
+   A product added in the admin joins the range with the same category name (item count goes up);
+   a category name that is new gets its own range on a "Latest Additions" shelf. Hidden / deleted
+   products disappear by themselves, because only live products come from the backend. */
+new Promise(function(resolve){ /* wait until the page is parsed, so js/live-catalog.js (loaded further down) has started its request */
+  const go = () => resolve(window.KORRAZ_LIVE_PROMISE || Promise.resolve([]));
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+}).then(p => p).then(function(list){
+  if(!Array.isArray(list) || !list.length) return;
+  const norm = v => String(v || '').trim().toLowerCase();
+  let changed = false, extra = null;
+  list.slice().reverse().forEach(doc => {            /* oldest first: the newest photo ends up on a new range's card */
+    const cat = String(doc.category || '').trim();
+    if(!cat || !doc.title || !doc.slug) return;
+    let range = null;
+    COLLECTIONS.some(c => { range = c.ranges.find(r => norm(r.name) === norm(cat)) || null; return !!range; });
+    if(!range){
+      extra = extra || COLLECTIONS.find(c => c.id === 'latest-additions');
+      if(!extra){ extra = {id:'latest-additions', name:'Latest Additions', blurb:'Newly added Korraz hardware.', ranges:[]}; COLLECTIONS.push(extra); }
+      range = {name:cat, sub:'Latest additions', count:0, img:doc.image || '', live:true};
+      extra.ranges.push(range);
+    }
+    range.count += 1;
+    if(range.live && doc.image) range.img = doc.image;
+    changed = true;
+  });
+  if(changed) renderCollections();
+});
 
 /* product data will be loaded here */
 function renderCards(containerId, items, eyebrow, defaultIcon){
@@ -1499,7 +1528,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
   </div>
 </div>
 
-<script src="js/search-data.js?v=4"></script>
+<script src="js/search-data.js?v=4"></script><script src="js/live-catalog.js?v=1"></script>
 <script>
 (function(){
   var FALLBACK_SEARCH_INDEX = [
