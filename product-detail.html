@@ -2020,6 +2020,9 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     if(sizeBlock && show) sizeBlock.style.display = 'none';
   }
 
+  /* categories shown without price / finish circles on the detail page */
+  const NO_PRICE_CATEGORIES = ['Flare Knob'];
+
   function renderCatalogProduct(product){
     IS_CATALOG_MODE = true;
     CURRENT_PRODUCT_ID = product.id;
@@ -2038,7 +2041,9 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     document.getElementById('pdDescLong1').textContent = product.desc;
 
     const priceRow = document.getElementById('pdPriceRow');
-    const priceInfo = getCatalogPriceDisplay(product);
+    /* some categories (e.g. Flare Knob: one photo per item) are enquiry-only — no price and no finish circles */
+    const hidePriceFinish = NO_PRICE_CATEGORIES.indexOf(product.category) > -1;
+    const priceInfo = hidePriceFinish ? null : getCatalogPriceDisplay(product);
     if(priceRow){
       if(priceInfo){
         priceRow.style.display = '';
@@ -2047,6 +2052,14 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
       } else {
         priceRow.style.display = 'none';
       }
+    }
+    /* price row (and its divider line) is gone for enquiry-only items — keep the same rhythm with a divider above the description */
+    const descEl = document.getElementById('pdDesc');
+    if(descEl){
+      descEl.style.marginTop = hidePriceFinish ? '22px' : '';
+      descEl.style.paddingTop = hidePriceFinish ? '22px' : '';
+      descEl.style.borderTop = hidePriceFinish ? '1px solid var(--hairline)' : '';
+      descEl.style.maxWidth = hidePriceFinish ? 'none' : '';
     }
 
     const finishPriceBlock = document.getElementById('pdFinishPriceBlock');
@@ -2066,7 +2079,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     /* declared here (not inside the colour block) so the thumbnail-click handler below can use it too */
     let shownColor = (c) => c;
 
-    document.getElementById('pdSpecs').innerHTML = product.specs.map(row => `<div class="pd-spec-row"><span>${row[0]}</span><span>${row[1]}</span></div>`).join('');
+    document.getElementById('pdSpecs').innerHTML = product.specs.filter(row => !(hidePriceFinish && /pric/i.test(row[0]))).map(row => `<div class="pd-spec-row"><span>${row[0]}</span><span>${row[1]}</span></div>`).join('');
 
     const mainArt = document.getElementById('pdMainArt');
     const thumbsWrap = document.getElementById('pdThumbs');
@@ -3136,7 +3149,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     {name:'L Bat', sub:'Sturdy L bats for doors', img:'images/catalog-demo/L batmain.jpg'},
     {name:'Cam Bolt', sub:'Precision cam bolts', img:'images/catalog-demo/Cam bolt/Cam bolt.jpg'},
     {name:'Pivot', sub:'Smooth door pivots', img:'images/catalog-demo/Pivot/pivot_main.jpg'},
-    {name:'Flare Knob', sub:'Elegant flare knobs', img:'images/catalog-demo/flare knob/flareberlicolor1.jpg'},
+    {name:'Flare Knob', sub:'Elegant flare knobs', img:'images/catalog-demo/flare knob/berli/flare-berli.jpg'},
     {name:'Folding Bracket', sub:'Space-saving folding brackets', img:'images/catalog-demo/Folding Bracket/Square folding bracketmain.jpg'},
     {name:'Bracket', sub:'General purpose brackets', img:'images/catalog-demo/Square Bracket/square bracketmain.jpg'},
     {name:'Castor Wheels', sub:'Durable caster wheels', img:'images/catalog-demo/orange wheel/castor-orange.jpg'},
@@ -3263,14 +3276,14 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     scored.sort(function(a,b){ return b.score - a.score || a.i - b.i; });
     return scored.slice(0,SEARCH_LIMIT).map(function(x){ return x.item; });
   }
-  /* spellings people type that differ from the catalogue wording (Berlin/Plump are in the product specs, the listing says Berli/Plumb) */
-  var SEARCH_SYNONYMS = { aluminum:'aluminium', berlin:'berli', plump:'plumb' };
+  /* spellings people type that differ from the catalogue wording (items are named Berlin and Plump everywhere; old spellings Berli/Plumb still find them) */
+  var SEARCH_SYNONYMS = { aluminum:'aluminium', berli:'berlin', plumb:'plump' };
   function searchMatches(term){
     var raw = String(term || '');
     /* "color black", "size 6", "finish gold" — drop the label word and search the value */
     var stripped = raw.replace(/\b(?:colou?rs?|sizes?|finish(?:es)?)\b/ig, ' ').replace(/\s+/g, ' ').trim();
     if(stripped) raw = stripped;
-    raw = raw.replace(/\b(?:aluminum|berlin|plump)\b/ig, function(w){ return SEARCH_SYNONYMS[w.toLowerCase()]; });
+    raw = raw.replace(/\b(?:aluminum|berli|plumb)\b/ig, function(w){ return SEARCH_SYNONYMS[w.toLowerCase()]; });
     var sm = raw.match(SIZE_IN_QUERY);
     if(sm){
       var out = scoreSearch(raw.replace(sm[0], ' '), canonSize(sm[0]));

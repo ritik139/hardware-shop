@@ -1061,7 +1061,7 @@ body.search-lock{ overflow:hidden; }
     <div class="col-collage" aria-hidden="true">
       <figure><img src="images/catalog-demo/Flare BRass/Flarepvtblack.jpg?w=640" fetchpriority="high" alt="Korraz Flare brass knob in PVD finish"></figure>
       <figure><img src="images/catalog-demo/key-hole.jpg?w=640" alt="Korraz brass key hole cover"></figure>
-      <figure><img src="images/catalog-demo/flare knob/flareberlicolor1.jpg?w=640" alt="Korraz Flare knob, brass hardware"></figure>
+      <figure><img src="images/catalog-demo/flare knob/berli/flare-berli.jpg?w=640" alt="Korraz Flare knob, brass hardware"></figure>
     </div>
   </div>
 </section>
@@ -1250,7 +1250,7 @@ const COLLECTIONS = [
     {name:'SS Hinges', sub:'Stainless steel hinges', count:1, img:'images/catalog-demo/ss-hinges.jpg'}
   ]},
   {id:'knobs-handles', name:'Knobs & Handles', blurb:'Flare knobs and chest handles.', ranges:[
-    {name:'Flare Knob', sub:'Elegant flare knobs', count:8, img:'images/catalog-demo/flare knob/flareberlicolor1.jpg'},
+    {name:'Flare Knob', sub:'Elegant flare knobs', count:8, img:'images/catalog-demo/flare knob/berli/flare-berli.jpg'},
     {name:'Chest Handle', sub:'Solid brass chest handle', count:1, img:'images/catalog-demo/chest handle/chesthandle-3inch.jpg'}
   ]},
   {id:'flare-products', name:'Flare Products', blurb:'The Flare hardware collection.', ranges:[
@@ -1546,7 +1546,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     {name:'L Bat', sub:'Sturdy L bats for doors', img:'images/catalog-demo/L batmain.jpg'},
     {name:'Cam Bolt', sub:'Precision cam bolts', img:'images/catalog-demo/Cam bolt/Cam bolt.jpg'},
     {name:'Pivot', sub:'Smooth door pivots', img:'images/catalog-demo/Pivot/pivot_main.jpg'},
-    {name:'Flare Knob', sub:'Elegant flare knobs', img:'images/catalog-demo/flare knob/flareberlicolor1.jpg'},
+    {name:'Flare Knob', sub:'Elegant flare knobs', img:'images/catalog-demo/flare knob/berli/flare-berli.jpg'},
     {name:'Folding Bracket', sub:'Space-saving folding brackets', img:'images/catalog-demo/Folding Bracket/Square folding bracketmain.jpg'},
     {name:'Bracket', sub:'General purpose brackets', img:'images/catalog-demo/Square Bracket/square bracketmain.jpg'},
     {name:'Castor Wheels', sub:'Durable caster wheels', img:'images/catalog-demo/orange wheel/castor-orange.jpg'},
@@ -1674,14 +1674,14 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     scored.sort(function(a,b){ return b.score - a.score || a.i - b.i; });
     return scored.slice(0,SEARCH_LIMIT).map(function(x){ return x.item; });
   }
-  /* spellings people type that differ from the catalogue wording (Berlin/Plump are in the product specs, the listing says Berli/Plumb) */
-  var SEARCH_SYNONYMS = { aluminum:'aluminium', berlin:'berli', plump:'plumb' };
+  /* spellings people type that differ from the catalogue wording (items are named Berlin and Plump everywhere; old spellings Berli/Plumb still find them) */
+  var SEARCH_SYNONYMS = { aluminum:'aluminium', berli:'berlin', plumb:'plump' };
   function searchMatches(term){
     var raw = String(term || '');
     /* "color black", "size 6", "finish gold" — drop the label word and search the value */
     var stripped = raw.replace(/\b(?:colou?rs?|sizes?|finish(?:es)?)\b/ig, ' ').replace(/\s+/g, ' ').trim();
     if(stripped) raw = stripped;
-    raw = raw.replace(/\b(?:aluminum|berlin|plump)\b/ig, function(w){ return SEARCH_SYNONYMS[w.toLowerCase()]; });
+    raw = raw.replace(/\b(?:aluminum|berli|plumb)\b/ig, function(w){ return SEARCH_SYNONYMS[w.toLowerCase()]; });
     var sm = raw.match(SIZE_IN_QUERY);
     if(sm){
       var out = scoreSearch(raw.replace(sm[0], ' '), canonSize(sm[0]));
