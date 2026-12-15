@@ -1,7 +1,8 @@
 /* =========================================================
    KORRAZ LIVE CATALOGUE  (shared by every page)
    Products added / edited / hidden in the admin panel are fetched ONCE here and
-     1) put into the site search (name, category, finishes) on every page, and
+     1) put into the site search (name, category, finishes) on every page, together with what was changed in
+      Admin > Catalogue (new name, new photo, extra finishes, hidden items), and
      2) handed to pages that show categories (collection.html, products.html)
         through  window.KORRAZ_LIVE_PROMISE  (resolves to the list, or [] if the backend is down).
    The fixed catalogue in js/search-data.js keeps working even when the backend is unreachable.
@@ -41,9 +42,65 @@
     });
   }
 
-  window.KORRAZ_LIVE_PROMISE = fetch('/api/products', { cache: 'no-cache' })
+  /* Admin > Catalogue changes to the ~80 fixed items, applied to their search entries:
+       hidden       -> the item leaves the search
+       new name     -> the search finds (and shows) the NEW name; the link keeps the original id so cart / photos / price still match
+       new photo    -> the search thumbnail changes
+       new finish   -> the item can be found by that finish name */
+  function catalogKey(cat, name) { /* same key the admin panel and the product pages use */
+    return (cat + '-' + name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  }
+  function applyOverridesToSearch(map) {
+    var index = window.KORRAZ_SEARCH;
+    if (!Array.isArray(index) || !map || typeof map !== 'object' || Array.isArray(map)) return;
+    if (index.__ovApplied) return;
+    index.__ovApplied = true;
+    for (var i = index.length - 1; i >= 0; i--) {
+      var it = index[i], u = it && it.url;
+      if (typeof u !== 'string' || u.indexOf('product-detail.html?') !== 0) continue;
+      var q;
+      try { q = new URLSearchParams(u.slice(u.indexOf('?') + 1)); } catch (e) { continue; }
+      if (q.get('src') !== 'catalog') continue;
+      var key = catalogKey(q.get('cat') || 'Hardware', q.get('name') || '');
+      var ov = map[key];
+      if (!ov) continue;
+      if (ov.hidden) { index.splice(i, 1); continue; }
+      var dn = String(ov.displayName || '').trim();
+      if (dn && dn !== it.name) {
+        it.name = dn;
+        q.set('name', dn); q.set('id', key);
+        it.url = 'product-detail.html?' + q.toString();
+      }
+      var pic = null;
+      (ov.photos || []).forEach(function (p) {
+        if (p && p.url && (p.index === -1 || (p.index === 0 && !(pic && pic.index === -1)))) pic = p;
+      });
+      if (pic) it.img = pic.url;
+      if (ov.finishes && ov.finishes.length) {
+        var cs = (it.colors || []).slice();
+        ov.finishes.forEach(function (f) { if (f && f.name && cs.indexOf(f.name) < 0) cs.push(f.name); });
+        it.colors = cs;
+      }
+    }
+  }
+
+  var productsP = fetch('/api/products', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : []; })
-    .then(function (list) { list = Array.isArray(list) ? list : []; addToSearch(list); return list; })
+    .catch(function () { return []; });
+  var overridesP = new Promise(function (resolve) { /* never keep the page waiting for a slow backend */
+    var t = setTimeout(function () { resolve({}); }, 1500);
+    fetch('/api/overrides', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (m) { clearTimeout(t); resolve(m); }, function () { clearTimeout(t); resolve({}); });
+  });
+
+  window.KORRAZ_LIVE_PROMISE = Promise.all([productsP, overridesP])
+    .then(function (r) {
+      var list = Array.isArray(r[0]) ? r[0] : [];
+      addToSearch(list);
+      applyOverridesToSearch(r[1]);
+      return list;
+    })
     .catch(function () { return []; });
 })();
 

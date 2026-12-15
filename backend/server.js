@@ -21,6 +21,7 @@ const connectDB = require("./config/db");
 const { rateLimit } = require("./middleware/rateLimit");
 const { requireAdmin } = require("./middleware/authMiddleware");
 const webpImages = require("./middleware/webpImages");
+const CatalogOverride = require("./models/CatalogOverride");
 
 const app = express();
 const isProd = process.env.NODE_ENV === "production";
@@ -96,20 +97,43 @@ function getProductDetailTemplate(cb) {
     });
   });
 }
-app.get("/product-detail.html", (req, res, next) => {
+// What the admin changed for this catalogue item (Admin Panel > Catalogue): new name, description, main photo, hidden.
+// Only small fields are read (never the big base64 photos). Never throws and never waits long: if the database is
+// slow or down, the preview simply falls back to the standard text.
+async function findPreviewOverride(cat, name, id) {
+  try {
+    if (mongoose.connection.readyState !== 1) return null;
+    const key = typeof id === "string" && /^[a-z0-9][a-z0-9-]{0,199}$/.test(id)
+      ? id
+      : (String(typeof cat === "string" && cat ? cat : "Hardware") + "-" + name).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    if (key.length > 200) return null;
+    const doc = await Promise.race([
+      CatalogOverride.findOne({ key }).select("key displayName description hidden updatedAt photos.index").lean(),
+      new Promise((resolve) => setTimeout(() => resolve(null), 1500)),
+    ]);
+    return doc || null;
+  } catch (e) {
+    return null;
+  }
+}
+app.get("/product-detail.html", async (req, res, next) => {
   const { src, cat, name, sub, img } = req.query;
   if (src !== "catalog" || typeof name !== "string" || !name.trim() || name.length > 120) return next();
+  const ov = await findPreviewOverride(cat, name, req.query.id);
   getProductDetailTemplate((err, html) => {
     if (err) return next();
     const category = typeof cat === "string" ? cat.slice(0, 80) : "";
-    const lowName = name.toLowerCase();
+    const shownName = (ov && ov.displayName) || name; // the admin's new name, if any
+    const lowName = shownName.toLowerCase();
     const covered = !category || category.toLowerCase().split(/\s+/).every((w) => lowName.includes(w));
-    const title = (covered ? name + " | Korraz" : name + " – " + category + " | Korraz").slice(0, 90);
+    const title = (covered ? shownName + " | Korraz" : shownName + " – " + category + " | Korraz").slice(0, 90);
     const subText = typeof sub === "string" ? sub.replace(/\s*·\s*/g, ", ").trim() : "";
-    const desc = clip(
-      (subText ? name + " — " + subText : name) + ". By Korraz, Mumbai — pan-India delivery. Enquire for bulk pricing.",
-      158
-    );
+    const desc = ov && ov.description
+      ? clip(ov.description, 158) // the admin's own description
+      : clip(
+          (subText ? shownName + " — " + subText : shownName) + ". By Korraz, Mumbai — pan-India delivery. Enquire for bulk pricing.",
+          158
+        );
     const qs = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
     const url = SITE_ORIGIN + "product-detail.html" + qs;
     // only images that live in this site's own /images folder (never an arbitrary external URL)
@@ -117,20 +141,25 @@ app.get("/product-detail.html", (req, res, next) => {
     if (typeof img === "string" && /^images\//.test(img) && !img.includes("..")) {
       try { image = new URL(img, SITE_ORIGIN).href; } catch (e) { /* keep default */ }
     }
+    // the admin replaced this item's photo: use it for the preview card (cache-busted by the edit time)
+    const photoIdx = ov && Array.isArray(ov.photos) ? ov.photos.map((p) => p.index) : [];
+    const slot = photoIdx.includes(-1) ? "m" : photoIdx.includes(0) ? "p0" : "";
+    if (slot) image = SITE_ORIGIN + "api/overrides/image/" + ov.key + "/" + slot + "?v=" + (ov.updatedAt ? new Date(ov.updatedAt).getTime() : 0);
+    const robotsValue = ov && ov.hidden ? "noindex, follow" : "index, follow, max-image-preview:large"; // a hidden item stays out of Google
     html = html.replace(/<title>[\s\S]*?<\/title>/, () => "<title>" + escHtml(title) + "</title>");
     html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, (m, a, b) => a + escHtml(url) + b);
-    html = html.replace(/(<meta name=\"robots\" content=\")[^\"]*(\")/, (m, a, b) => a + "index, follow, max-image-preview:large" + b); // template ships as noindex (bare page); real catalog products are indexable
+    html = html.replace(/(<meta name=\"robots\" content=\")[^\"]*(\")/, (m, a, b) => a + robotsValue + b); // template ships as noindex (bare page); real catalog products are indexable
     html = setMetaTag(html, "name", "description", desc);
     html = setMetaTag(html, "property", "og:title", title);
     html = setMetaTag(html, "property", "og:description", desc);
     html = setMetaTag(html, "property", "og:url", url);
     html = setMetaTag(html, "property", "og:image", image);
-    html = setMetaTag(html, "property", "og:image:alt", name);
+    html = setMetaTag(html, "property", "og:image:alt", shownName);
     html = html.replace(/<meta property="og:image:(width|height)"[^>]*>\s*/g, "");
     html = setMetaTag(html, "name", "twitter:title", title);
     html = setMetaTag(html, "name", "twitter:description", desc);
     html = setMetaTag(html, "name", "twitter:image", image);
-    html = setMetaTag(html, "name", "twitter:image:alt", name);
+    html = setMetaTag(html, "name", "twitter:image:alt", shownName);
     res.set("Cache-Control", "no-cache");
     res.type("html").send(html);
   });
