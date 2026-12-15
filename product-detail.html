@@ -159,6 +159,7 @@
   .pd-price{font-family:'Cormorant Garamond',serif; font-size:2.1rem; font-weight:700;}
   .pd-price-unit{font-size:0.78rem; color:var(--mute-2);}
   .pd-desc{margin-top:18px; color:var(--bone-dim); font-size:0.92rem; max-width:520px;}
+  #pdDescLong1{white-space:pre-line;} /* admin-written descriptions keep their line breaks */
 
   .pd-finish{margin-top:30px;}
   .pd-finish-label{font-family:'Inter',sans-serif; font-size:0.72rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--bone); display:flex; gap:8px; align-items:baseline;}
@@ -1029,6 +1030,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
   body:has(header.nav-open) .pd-sticky-bar{ z-index:130; }
 </style>
 <style id="mobile-input-zoom-fix">@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style>
+<script src="js/catalog-overrides.js?v=1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1770,7 +1772,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     return null;
   }
   function getColorFamily(name){ return getColorInfo(name); }
-  function getColorHex(name){ const i = getColorInfo(name); return i ? i.hex : null; }
+  function getColorHex(name){ const x = window.KORRAZ_EXTRA_HEX && window.KORRAZ_EXTRA_HEX[name]; if(x) return x; /* swatch colour picked by the admin for an added finish */ const i = getColorInfo(name); return i ? i.hex : null; }
   /* standard label for a list of names. If two names on the SAME product would
      collapse to one standard label (e.g. "Silver Chrome" and "CP"), their
      original names are kept so they stay distinguishable. */
@@ -1894,11 +1896,12 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     for(const catName of Object.keys(index)){
       const items = index[catName] || [];
       for(const it of items){
-        if(makeCatalogId(catName, it.name) === id){
+        if((it.ovKey && it.ovKey === id) || makeCatalogId(catName, it.name) === id){
           const params = new URLSearchParams();
           params.set('src', 'catalog');
           params.set('cat', catName);
           params.set('name', it.name);
+          if(it.ovKey) params.set('id', it.ovKey);
           if(it.sub) params.set('sub', it.sub);
           if(it.note) params.set('note', it.note);
           if(it.specs && it.specs.length) params.set('specs', it.specs.map(row => row.join(':::')).join('|||'));
@@ -2420,6 +2423,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
       params.set('src', 'catalog');
       params.set('cat', product.category);
       params.set('name', it.name);
+      if(it.ovKey) params.set('id', it.ovKey);
       if(it.sub) params.set('sub', it.sub);
       if(it.note) params.set('note', it.note);
       if(it.img) params.set('img', it.img);
@@ -2429,7 +2433,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
       if(it.sizes && it.sizes.length) params.set('sizes', it.sizes.join('|'));
       if(it.specs && it.specs.length) params.set('specs', it.specs.map(row => row.join(':::')).join('|||'));
       const url = 'product-detail.html?' + params.toString();
-      const id = makeCatalogId(product.category, it.name);
+      const id = it.ovKey || makeCatalogId(product.category, it.name);
       const sibColors = (it.colors && it.colors.length) ? sortByColorSeries(it.colors) : [];
       const swatchesHtml = sibColors.length
         ? `<div class="pd-sib-swatches">${sibColors.slice(0, COLLAPSE_LIMIT).map(c => `<span class="pd-sib-swatch" style="background:${getColorHex(c) || 'var(--brass)'}" title="${escAttr(getColorFamily(c) ? getColorFamily(c).name : c)}"></span>`).join('')}${sibColors.length > COLLAPSE_LIMIT ? `<span class="pd-sib-more" title="${escAttr(sibColors.slice(COLLAPSE_LIMIT).map(c => getColorFamily(c) ? getColorFamily(c).name : c).join(', '))}">+${sibColors.length - COLLAPSE_LIMIT}</span>` : ''}</div>`
@@ -2482,17 +2486,29 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     }
   }
 
+  /* Admin changes (Admin Panel > Catalogue): new photo, extra finishes, price, hidden. Applied on top of the fixed catalogue item. */
+  function withOverrides(product, go){
+    const P = window.KORRAZ_OVERRIDES_PROMISE;
+    if(!P || !product){ go(product); return; }
+    P.then(map => {
+      const ov = map && map[product.id];
+      if(ov && ov.hidden){ showProductGone(); return; }
+      if(ov) window.korrazApplyOverride(product, ov);
+      go(product);
+    }).catch(() => go(product));
+  }
+
   function loadProduct(){
     const params = new URLSearchParams(window.location.search);
     if(params.get('src') === 'catalog'){
       if(!params.get('name')) setRobots('noindex, follow'); else setRobots('index, follow, max-image-preview:large'); /* ?src=catalog with no product name = empty page, keep it out of search */
-      renderCatalogProduct(buildCatalogProductFromParams(params));
+      withOverrides(buildCatalogProductFromParams(params), renderCatalogProduct);
       return;
     }
     const id = params.get('id');
     if(id && !CATALOG[id]){
       const fromIndex = resolveCatalogItemById(id);
-      if(fromIndex){ setRobots('index, follow, max-image-preview:large'); renderCatalogProduct(fromIndex); return; }
+      if(fromIndex){ setRobots('index, follow, max-image-preview:large'); withOverrides(fromIndex, renderCatalogProduct); return; }
       if(CATALOG_OK){ showProductGone(); return; } /* backend is fine but this id is not live: deleted or hidden */
     }
     const product = CATALOG[id] || Object.values(CATALOG)[0];

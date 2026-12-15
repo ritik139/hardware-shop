@@ -1026,6 +1026,32 @@ body.search-lock{ overflow:hidden; }
 </style>
 <style id="mobile-input-zoom-fix">@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style>
 <style id="cls-fix">#prodGrid:empty{min-height:90vh}</style>
+<style>
+.finish-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:thin}
+.finish-chips:empty{display:none}
+.fchip{flex:none;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--hairline-2,rgba(212,168,75,.25));background:transparent;color:var(--bone,#f2ead9);font:600 .8rem 'Manrope',sans-serif;cursor:pointer;transition:.2s}
+.fchip:hover{border-color:var(--brass,#d4a84b)}
+.fchip.on{background:var(--brass,#d4a84b);color:#1a1408;border-color:transparent}
+.fchip small{opacity:.65}
+.fchip .fsw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.choose-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+.choose-box{position:relative;background:var(--ink,#14120f);color:var(--bone,#f2ead9);border:1px solid var(--hairline-2,rgba(212,168,75,.25));width:100%;max-width:460px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));font-family:'Manrope',sans-serif}
+@media(min-width:700px){.choose-ov{align-items:center}.choose-box{border-radius:18px}}
+.choose-x{position:absolute;top:10px;right:14px;background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer}
+.choose-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.choose-head img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:10px}
+.choose-cat{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.choose-lbl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin:14px 0 8px}
+.choose-opts{display:flex;flex-wrap:wrap;gap:8px}
+.choose-opt{padding:8px 13px;border-radius:9px;border:1px solid var(--hairline-2,rgba(212,168,75,.25));background:transparent;color:inherit;font:600 .82rem 'Manrope',sans-serif;cursor:pointer}
+.choose-opt.on{border-color:var(--brass,#d4a84b);color:var(--brass,#d4a84b);background:rgba(212,168,75,.12)}
+.choose-qty{display:inline-flex;align-items:center;border:1px solid var(--hairline-2,rgba(212,168,75,.25));border-radius:10px;overflow:hidden}
+.choose-qty button{background:transparent;border:0;color:inherit;width:38px;height:36px;font-size:1.1rem;cursor:pointer}
+.choose-qty span{min-width:44px;text-align:center;font-weight:700}
+.choose-add{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--brass,#d4a84b);color:#1a1408;font:800 .92rem 'Manrope',sans-serif;cursor:pointer}
+.k-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#f2ead9;color:#1a1408;padding:10px 18px;border-radius:999px;font:700 .85rem 'Manrope',sans-serif;z-index:10000}
+</style>
+<script src="js/catalog-overrides.js?v=1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1153,6 +1179,7 @@ body.search-lock{ overflow:hidden; }
         </div>
       </div>
 
+      <div class="finish-chips" id="finishChips" aria-label="Filter by finish"></div>
       <div class="prod-grid" id="prodGrid"></div>
       <noscript><nav aria-label="Product categories"><ul class="noscript-cats"><li><a href="products.html?cat=Brass%20Tower%20Bolt">Brass Tower Bolt</a></li><li><a href="products.html?cat=Alu%20T-Bolt">Alu T-Bolt</a></li><li><a href="products.html?cat=Key%20Hole">Key Hole</a></li><li><a href="products.html?cat=Duck%20Hinges">Duck Hinges</a></li><li><a href="products.html?cat=SS%20Hinges">SS Hinges</a></li><li><a href="products.html?cat=Rod%20Latch">Rod Latch</a></li><li><a href="products.html?cat=SS%20Socket">SS Socket</a></li><li><a href="products.html?cat=SS%20Pane%20Lock">SS Pane Lock</a></li><li><a href="products.html?cat=Key">Key</a></li><li><a href="products.html?cat=Brass%20Pane%20Lock">Brass Pane Lock</a></li><li><a href="products.html?cat=Door%20Stopper">Door Stopper</a></li><li><a href="products.html?cat=L%20Bat">L Bat</a></li><li><a href="products.html?cat=Cam%20Bolt">Cam Bolt</a></li><li><a href="products.html?cat=Pivot">Pivot</a></li><li><a href="products.html?cat=Flare%20Knob">Flare Knob</a></li><li><a href="products.html?cat=Folding%20Bracket">Folding Bracket</a></li><li><a href="products.html?cat=Bracket">Bracket</a></li><li><a href="products.html?cat=Castor%20Wheels">Castor Wheels</a></li><li><a href="products.html?cat=Oval%20Socket">Oval Socket</a></li><li><a href="products.html?cat=Glass%20Hinges">Glass Hinges</a></li><li><a href="products.html?cat=Door%20Eye">Door Eye</a></li><li><a href="products.html?cat=SS%20L%20Bracket">SS L Bracket</a></li><li><a href="products.html?cat=Mirror%20Cap">Mirror Cap</a></li><li><a href="products.html?cat=Mirror%20Holder">Mirror Holder</a></li><li><a href="products.html?cat=Floor%20Magnet">Floor Magnet</a></li><li><a href="products.html?cat=Lump%20Type%20%26%20Flush%20Magnet">Lump Type &amp; Flush Magnet</a></li><li><a href="products.html?cat=Table%20Chain">Table Chain</a></li><li><a href="products.html?cat=Rope%20Wire%20Chain">Rope Wire Chain</a></li><li><a href="products.html?cat=Flare%20Products">Flare Products</a></li><li><a href="products.html?cat=Chest%20Handle">Chest Handle</a></li><li><a href="products.html?cat=Big%20Vaccum">Big Vaccum</a></li><li><a href="products.html?cat=BR%20Concealed%20Flat%20Lat">BR Concealed Flat Lat</a></li><li><a href="products.html?cat=SS%20New%20Consil%20Socket">SS New Consil Socket</a></li></ul></nav></noscript>
 
@@ -1526,7 +1553,7 @@ function updateCatalogSEO(){
 function cardHref(p){
   const href = (!activeCategory && p.count > 1)
     ? 'products.html?cat=' + encodeURIComponent(p.name)
-    : catalogItemUrl(activeCategory || p.name, p);
+    : catalogItemUrl(activeCategory || p._cat || p.name, p);
   return href.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
 
@@ -1682,11 +1709,12 @@ function isAmbiguousCategory(name){
   return !!(entry && (entry.type === 'items' || entry.type === 'items-sizes') && entry.items && entry.items.length > 1);
 }
 function getQuickAddTarget(p){
-  if(activeCategory || !isAmbiguousCategory(p.name)) return p;
+  if(activeCategory || p._cat || !isAmbiguousCategory(p.name)) return p;
   const entry = CATALOG[p.name];
   const first = entry.items[0];
   return {
     name: first.name,
+    ovKey: first.ovKey || null,
     sub: first.sub || entry.note || p.sub,
     img: first.img || entry.img || p.img,
     images: first.images || null,
@@ -1704,6 +1732,7 @@ function getQuickAddTarget(p){
    — e.g. from an older saved cart/wishlist entry — can still resolve and
    render the real item instead of falling through to a blank/generic
    placeholder page) */
+function writeCategoryIndex(){
 try {
   const catIndex = {};
   Object.keys(CATALOG).forEach(catName => {
@@ -1712,7 +1741,7 @@ try {
       catIndex[catName] = entry.items.map(it => {
         const o = (typeof it === 'object') ? it : { name: it };
         return {
-          name: o.name, sub: o.sub || '', note: o.note || '',
+          name: o.name, ovKey: o.ovKey || '', sub: o.sub || '', note: o.note || '',
           img: o.img || entry.img || '', images: o.images || [],
           colors: o.colors || [], colorLabel: o.colorLabel || '',
           sizes: o.sizes || [], specs: o.specs || []
@@ -1730,6 +1759,8 @@ try {
   });
   localStorage.setItem('koraaz_category_index', JSON.stringify(catIndex));
 } catch(e){ /* localStorage unavailable — siblings section simply won't show */ }
+}
+writeCategoryIndex(); /* runs again after the admin's catalogue changes (new names, hidden items) are applied */
 
 /* when a category is opened, build its real item-cards from CATALOG (falls back to a single card if no variation) */
 function generateCategoryItems(cat){
@@ -1750,16 +1781,19 @@ function generateCategoryItems(cat){
       const sizes = (typeof it === 'object' && it.sizes) ? it.sizes : null;
       const colors = (typeof it === 'object' && it.colors) ? it.colors : null;
       const colorLabel = (typeof it === 'object' && it.colorLabel) ? it.colorLabel : null;
-      return { name, sub: itemSub || entry.note || cat.sub, icon: cat.icon, leaf: true, img, images, specs, sizes, colors, colorLabel };
+      return { name, ovKey: (typeof it === 'object' && it.ovKey) || null, sub: itemSub || entry.note || cat.sub, icon: cat.icon, leaf: true, img, images, specs, sizes, colors, colorLabel };
     });
   }
   if (entry.type === 'items-sizes') {
-    return entry.items.map(it => ({ name: it.name, sub: entry.note || cat.sub, icon: cat.icon, leaf: true, sizes: it.sizes, img: it.img || entry.img || cat.img, images: it.images || null, shrink: it.shrink, colors: it.colors || null, colorLabel: it.colorLabel || null }));
+    return entry.items.map(it => ({ name: it.name, ovKey: it.ovKey || null, sub: entry.note || cat.sub, icon: cat.icon, leaf: true, sizes: it.sizes, img: it.img || entry.img || cat.img, images: it.images || null, shrink: it.shrink, colors: it.colors || null, colorLabel: it.colorLabel || null }));
   }
   return [{ name: cat.name, sub: cat.sub, icon: cat.icon, leaf: true, img: cat.img }];
 }
 
 let activeCategory = null;
+let activeFinish = '';
+let _leafCache = null;
+const FINISH_FAMILIES = [['Gold','linear-gradient(135deg,#f0cf85,#a4761f)'],['Rose Gold','linear-gradient(135deg,#f3c4b0,#b76e5a)'],['Black','#1c1a17'],['Antique','linear-gradient(135deg,#8a6a35,#4a3719)'],['Silver / Chrome','linear-gradient(135deg,#e8e8e8,#8c8c8c)']];
 let currentSort = 'featured';
 let currentView = 'grid';
 let visibleCount = 8;
@@ -1810,7 +1844,9 @@ function renderSidebar(){
 
 function getFilteredSorted(){
   let items;
-  if(activeCategory){
+  if(activeFinish && !activeCategory){
+    items = allLeafItems().filter(finishMatch);
+  } else if(activeCategory){
     const cat = PRODUCTS.find(p => p.name === activeCategory);
     items = cat ? generateCategoryItems(cat) : [];
   } else {
@@ -1826,10 +1862,11 @@ function getFilteredSorted(){
       return p;
     });
   }
-  if(!activeCategory && searchCats) items = items.filter(p => searchCats.has(p.name));
+  if(activeFinish && activeCategory) items = items.filter(finishMatch);
+  if(!activeCategory && !activeFinish && searchCats) items = items.filter(p => searchCats.has(p.name));
   if(currentSort === 'az') items.sort((a,b) => a.name.localeCompare(b.name));
   else if(currentSort === 'za') items.sort((a,b) => b.name.localeCompare(a.name));
-  else if(currentSort === 'most' && !activeCategory) items.sort((a,b) => b.count - a.count);
+  else if(currentSort === 'most' && !activeCategory && !activeFinish) items.sort((a,b) => b.count - a.count);
   return items;
 }
 
@@ -1858,6 +1895,7 @@ function catalogItemUrl(categoryName, item){
   params.set('src', 'catalog');
   params.set('cat', categoryName);
   params.set('name', item.name);
+  if(item.ovKey) params.set('id', item.ovKey); /* admin renamed this item: keep its original id so cart, wishlist and admin changes still match */
   if(item.sub) params.set('sub', item.sub);
   if(item.note) params.set('note', item.note);
   if(item.specs && item.specs.length) params.set('specs', item.specs.map(row => row.join(':::')).join('|||'));
@@ -1880,12 +1918,15 @@ function renderProductGrid(){
   const shown = items.slice(0, visibleCount);
   updateCatalogSEO();
 
-  if (activeCategory) {
+  renderFinishChips();
+  if (activeFinish && !activeCategory) {
+    countEl.textContent = `Showing ${items.length} product${items.length === 1 ? '' : 's'} in ${activeFinish} finish`;
+  } else if (activeCategory) {
     const catObj = PRODUCTS.find(p => p.name === activeCategory);
     const label = (items.length === 1 && items[0].sizes && items[0].sizes.length)
       ? `${items[0].sizes.length} size options`
       : `${items.length} item${items.length === 1 ? '' : 's'}`;
-    countEl.textContent = `Showing: ${activeCategory} (${label})`;
+    countEl.textContent = `Showing: ${activeCategory} (${label})` + (activeFinish ? ` · ${activeFinish} finish` : '');
   } else if (searchMiss) {
     const safeMiss = String(searchMiss).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     countEl.innerHTML = `No products found for “${safeMiss}” — showing all ${TOTAL_PRODUCTS} products`;
@@ -1914,17 +1955,18 @@ function renderProductGrid(){
              category, the target resolves to that category's first item
              (see getQuickAddTarget) so the action is never ambiguous and
              always has a working detail-page link. */
-          const cardCat = activeCategory || p.name;
+          const cardCat = activeCategory || p._cat || p.name;
           /* a category card that holds several items has no single product to add — its icons used to silently add/wishlist the first item inside. Show icons only on real items (or single-item categories). */
           if(!activeCategory && isAmbiguousCategory(p.name)) return '';
           const target = getQuickAddTarget(p);
-          const id = itemId(cardCat, target.name);
+          const id = target.ovKey || itemId(cardCat, target.name);
           const url = catalogItemUrl(cardCat, target).replace(/&/g, '&amp;');
           const safeSub = (target.sub || '').replace(/"/g,'&quot;');
           const safeCat = cardCat.replace(/"/g,'&quot;');
           const safeSizes = (target.sizes || []).join('|').replace(/"/g,'&quot;');
           const safeName = (target.name || '').replace(/"/g,'&quot;');
           const safeImg = (target.img || '').replace(/"/g,'&quot;');
+          const safeColors = (target.colors || []).join('|').replace(/"/g,'&quot;');
           /* several sizes/colors → the cart icon opens the item page so size/color is picked (and written in the cart) instead of silently adding a default */
           const needsChoice = (target.sizes && target.sizes.length > 1) || (target.colors && target.colors.length > 1);
           return `
@@ -1932,7 +1974,7 @@ function renderProductGrid(){
           <button class="pcard-icon-btn pcard-wish" data-id="${id}" data-name="${safeName}" data-sub="${safeSub}" data-cat="${safeCat}" data-icon="${p.icon}" data-sizes="${safeSizes}" data-url="${url}" data-img="${safeImg}" aria-label="Add to wishlist" data-tip="Wishlist">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg>
           </button>
-          <button class="pcard-icon-btn pcard-quickcart" data-id="${id}" data-name="${safeName}" data-sub="${safeSub}" data-cat="${safeCat}" data-icon="${p.icon}" data-url="${url}" data-img="${safeImg}" aria-label="${needsChoice ? 'Select size or color' : 'Add to cart'}" data-tip="${needsChoice ? 'Select Size/Color' : 'Add to Cart'}"${needsChoice ? ' data-choose="1"' : ''}>
+          <button class="pcard-icon-btn pcard-quickcart" data-id="${id}" data-name="${safeName}" data-sub="${safeSub}" data-cat="${safeCat}" data-icon="${p.icon}" data-url="${url}" data-img="${safeImg}" data-colors="${safeColors}" data-sizes="${safeSizes}" aria-label="${needsChoice ? 'Select size or color' : 'Add to cart'}" data-tip="${needsChoice ? 'Select Size/Color' : 'Add to Cart'}"${needsChoice ? ' data-choose="1"' : ''}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/></svg>
           </button>
         </div>`;
@@ -1983,7 +2025,7 @@ function renderProductGrid(){
         return;
       }
       /* every other card — leaf item or single-item category — opens its own detail page */
-      window.location.href = catalogItemUrl(activeCategory || p.name, p);
+      window.location.href = catalogItemUrl(activeCategory || p._cat || p.name, p);
     });
   });
 
@@ -2210,12 +2252,56 @@ document.addEventListener('click', (e) => {
     return true;
   }
 
+  /* Admin changes on the fixed catalogue (Admin Panel > Catalogue): hide an item, new photo, extra finishes, price */
+  function applyCatalogOverrides(map){
+    if(!map || !Object.keys(map).length || !window.korrazApplyOverride) return false;
+    const mk = window.korrazCatalogKey;
+    let changed = false;
+    for(let i = PRODUCTS.length - 1; i >= 0; i--){
+      const prod = PRODUCTS[i], entry = CATALOG[prod.name];
+      if(!entry) continue;
+      if(Array.isArray(entry.items)){
+        const before = entry.items.length;
+        entry.items = entry.items.map(it => {
+          const obj = typeof it === 'string' ? { name: it } : it;
+          const ov = map[mk(prod.name, obj.name)];
+          if(!ov) return it;
+          if(ov.hidden) return null;
+          const item = typeof it === 'string' ? { name: it, img: entry.img } : it;
+          const oldImg = item.img;
+          if(window.korrazApplyOverride(item, ov)){ changed = true; if(prod.img && prod.img === oldImg) prod.img = item.img; }
+          return item;
+        }).filter(Boolean);
+        if(entry.items.length !== before){ changed = true; prod.count = entry.items.length; }
+        if(!entry.items.length){ PRODUCTS.splice(i, 1); delete CATALOG[prod.name]; }
+      } else {
+        const ov = map[mk(prod.name, prod.name)];
+        if(!ov) continue;
+        if(ov.hidden){ PRODUCTS.splice(i, 1); delete CATALOG[prod.name]; changed = true; continue; }
+        const oldImg = entry.img;
+        if(window.korrazApplyOverride(entry, ov)){ changed = true; if(prod.img && prod.img === oldImg) prod.img = entry.img; }
+      }
+    }
+    if(changed){
+      _leafCache = null;
+      CATEGORIES.length = 0;
+      PRODUCTS.forEach(p => CATEGORIES.push({ name: p.name, count: p.count, icon: CAT_ICONS[p.icon] || CAT_ICONS.bracket }));
+      TOTAL_PRODUCTS = PRODUCTS.length;
+      const hl = document.getElementById('heroLines'); if(hl) hl.textContent = TOTAL_PRODUCTS;
+    }
+    return changed;
+  }
+
   new Promise(res => { /* wait until the page is parsed, so js/live-catalog.js (loaded further down) has started its request and added the products to the search */
     const go = () => res(window.KORRAZ_LIVE_PROMISE || fetch('/api/products', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []));
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
   })
-    .then(list => {
-      if(!applyLive(list)) return;
+    .then(list => Promise.resolve(window.KORRAZ_OVERRIDES_PROMISE).then(ov => [list, ov]))
+    .then(([list, ov]) => {
+      const ovChanged = applyCatalogOverrides(ov);
+      if(ovChanged) writeCategoryIndex(); /* "More in this category" on the product page must show the new names / hidden items too */
+      const liveChanged = applyLive(list);
+      if(!ovChanged && !liveChanged) return;
       if(WANTED_CAT && !activeCategory){
         const hit = PRODUCTS.find(p => norm(p.name) === norm(WANTED_CAT));
         if(hit) activeCategory = hit.name;
@@ -2342,6 +2428,86 @@ function saveWishlistMeta(btn, active){
   localStorage.setItem('koraaz_wishlist_meta', JSON.stringify(meta));
 }
 
+/* ---------------- finish filter ---------------- */
+function famOf(name){
+  const l = String(name || '').toLowerCase();
+  if(l.includes('rose')) return 'Rose Gold';
+  if(l.includes('gold')) return 'Gold';
+  if(/black|graphi|greyfide/.test(l)) return 'Black';
+  if(l.includes('antique')) return 'Antique';
+  if(/silver|chrome|ssf|cp|ss|brush/.test(l)) return 'Silver / Chrome';
+  return '';
+}
+function allLeafItems(){
+  if(!_leafCache) _leafCache = PRODUCTS.flatMap(cat => generateCategoryItems(cat).map(it => Object.assign({}, it, { _cat: cat.name })));
+  return _leafCache;
+}
+function finishMatch(p){ return (p.colors || []).some(c => famOf(c) === activeFinish); }
+function renderFinishChips(){
+  const box = document.getElementById('finishChips');
+  if(!box) return;
+  const all = allLeafItems();
+  box.innerHTML = '<button type="button" class="fchip' + (activeFinish ? '' : ' on') + '" data-f="">All finishes</button>' +
+    FINISH_FAMILIES.map(f => {
+      const n = all.filter(p => (p.colors || []).some(c => famOf(c) === f[0])).length;
+      return '<button type="button" class="fchip' + (activeFinish === f[0] ? ' on' : '') + '" data-f="' + f[0] + '"><span class="fsw" style="background:' + f[1] + '"></span>' + f[0] + ' <small>' + n + '</small></button>';
+    }).join('');
+}
+document.addEventListener('click', function(e){
+  const chip = e.target.closest('.fchip');
+  if(!chip) return;
+  activeFinish = (activeFinish === chip.dataset.f) ? '' : chip.dataset.f;
+  searchCats = null; searchMiss = ''; visibleCount = LOAD_STEP;
+  renderProductGrid();
+});
+
+/* ---------------- cart: pick finish + size + qty in a popup, then add the exact variant ---------------- */
+function kToast(msg){
+  const t = document.createElement('div'); t.className = 'k-toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1800);
+}
+function openChoose(btn){
+  const colors = (btn.dataset.colors || '').split('|').filter(Boolean);
+  const sizes = (btn.dataset.sizes || '').split('|').filter(Boolean);
+  if(!colors.length && !sizes.length){ if(btn.dataset.url) window.location.href = btn.dataset.url; return; }
+  let color = (activeFinish && colors.find(c => famOf(c) === activeFinish)) || colors[0] || '';
+  let size = sizes[0] || '', qty = 1;
+  const esc = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const old = document.getElementById('chooseOv'); if(old) old.remove();
+  const ov = document.createElement('div'); ov.id = 'chooseOv'; ov.className = 'choose-ov';
+  document.body.appendChild(ov);
+  function draw(){
+    ov.innerHTML = '<div class="choose-box" role="dialog" aria-modal="true"><button type="button" class="choose-x" data-a="x" aria-label="Close">×</button>' +
+      '<div class="choose-head">' + (btn.dataset.img ? '<img src="' + esc(btn.dataset.img) + '" alt="">' : '') + '<div><div class="choose-cat">' + esc(btn.dataset.cat || '') + '</div><b>' + esc(btn.dataset.name || '') + '</b></div></div>' +
+      (colors.length ? '<div class="choose-lbl">Finish</div><div class="choose-opts">' + colors.map(c => '<button type="button" class="choose-opt' + (c === color ? ' on' : '') + '" data-color="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' : '') +
+      (sizes.length ? '<div class="choose-lbl">Size</div><div class="choose-opts">' + sizes.map(z => '<button type="button" class="choose-opt' + (z === size ? ' on' : '') + '" data-size="' + esc(z) + '">' + esc(z) + '</button>').join('') + '</div>' : '') +
+      '<div class="choose-lbl">Quantity</div><div class="choose-qty"><button type="button" data-q="-1">−</button><span>' + qty + '</span><button type="button" data-q="1">+</button><button type="button" data-q="10">+10</button></div>' +
+      '<button type="button" class="choose-add" data-a="add">Add to cart</button></div>';
+  }
+  draw();
+  ov.addEventListener('click', function(e){
+    if(e.target === ov) return ov.remove();
+    const t = e.target.closest('button'); if(!t) return;
+    if(t.dataset.a === 'x') return ov.remove();
+    if(t.dataset.color !== undefined) color = t.dataset.color;
+    if(t.dataset.size !== undefined) size = t.dataset.size;
+    if(t.dataset.q) qty = Math.max(1, qty + Number(t.dataset.q));
+    if(t.dataset.a === 'add'){
+      /* same key shape product-detail.html uses: id::c:Finish::s:Size, so cart.html shows and sends it correctly */
+      const key = btn.dataset.id + (color ? '::c:' + color : '') + (size ? '::s:' + size : '');
+      const cart = getCart(); if(!cart.includes(key)){ cart.push(key); setCart(cart); }
+      let qm = {}; try{ qm = JSON.parse(localStorage.getItem('koraaz_cart_qty') || '{}'); }catch(err){}
+      qm[key] = (qm[key] || 0) + qty; localStorage.setItem('koraaz_cart_qty', JSON.stringify(qm));
+      let meta = {}; try{ meta = JSON.parse(localStorage.getItem('koraaz_catalog_meta') || '{}'); }catch(err){}
+      meta[key] = { id: btn.dataset.id, name: btn.dataset.name, sub: btn.dataset.sub || '', icon: btn.dataset.icon || '', img: btn.dataset.img || '', url: btn.dataset.url || '', category: btn.dataset.cat || '', selectedColor: color, selectedSize: size };
+      localStorage.setItem('koraaz_catalog_meta', JSON.stringify(meta));
+      ov.remove(); popIcon(btn); updateBadges(); kToast('Added to cart ✓');
+      return;
+    }
+    draw();
+  });
+}
+
 document.addEventListener('click', function(e){
   const cartBtn = e.target.closest('.add-cart-btn');
   if(cartBtn){
@@ -2353,7 +2519,7 @@ document.addEventListener('click', function(e){
   }
   const quickCartBtn = e.target.closest('.pcard-quickcart');
   if(quickCartBtn){
-    if(quickCartBtn.dataset.choose && quickCartBtn.dataset.url){ window.location.href = quickCartBtn.dataset.url; return; }
+    if(quickCartBtn.dataset.choose){ openChoose(quickCartBtn); return; }
     const id = quickCartBtn.dataset.id;
     saveCatalogMeta(quickCartBtn);
     let cart = getCart();

@@ -54,6 +54,7 @@ app.use(corsOrigins.length ? cors({ origin: corsOrigins }) : cors());
 // cookieParser must run BEFORE requireAdmin, otherwise req.cookies is empty on the admin product routes
 app.use(cookieParser());
 app.use("/api/products/admin", requireAdmin, express.json({ limit: "10mb" }));
+app.use("/api/overrides/admin", requireAdmin, express.json({ limit: "15mb" })); // catalogue photo / finish changes from the admin
 app.use(express.json({ limit: "100kb" }));
 app.use(express.urlencoded({ extended: false, limit: "20kb" }));
 
@@ -183,6 +184,7 @@ app.post("/api/enquiries", rateLimit({
 
 app.use("/api/admin", adminRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/overrides", require("./routes/overrideRoutes"));
 app.use("/api/enquiries", enquiryRoutes);
 
 app.get("/api/health", (req, res) => {

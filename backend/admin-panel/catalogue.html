@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue | Korraz Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<style>
+  .filters{display:flex; gap:10px; flex-wrap:wrap; margin:0 0 14px;}
+  .filters input, .filters select{padding:12px 14px; border-radius:8px; border:1px solid var(--hairline); background:var(--ink); color:var(--bone); font-size:0.9rem; font-family:inherit; min-width:0;}
+  .filters input{flex:1 1 260px; max-width:420px;}
+  .thumb{width:44px; height:44px; object-fit:cover; border-radius:8px; border:1px solid var(--hairline-brass); background:#fff;}
+  .muted{color:var(--mute-2);}
+  .ov{position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.7); display:none; align-items:flex-start; justify-content:center; overflow:auto; padding:30px 14px;}
+  .ov.on{display:flex;}
+  .modal{background:var(--panel); border:1px solid var(--hairline-brass); border-radius:16px; width:100%; max-width:760px; padding:26px 26px 22px; position:relative;}
+  .modal h2{margin:0 0 2px; font-family:'Fraunces',serif; font-size:1.35rem;}
+  .modal .x{position:absolute; top:14px; right:16px; background:none; border:0; color:var(--mute); font-size:1.6rem; cursor:pointer;}
+  .sec{margin-top:22px;}
+  .sec h3{margin:0 0 4px; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--brass-light);}
+  .hint{font-size:.78rem; color:var(--mute); margin:0 0 10px;}
+  .hint.warn{color:#d9a24b;}
+  .photos{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px;}
+  .ph{background:var(--ink); border:1px solid var(--hairline); border-radius:12px; overflow:hidden; text-align:center;}
+  .ph.changed{border-color:var(--brass);}
+  .ph img{width:100%; aspect-ratio:1; object-fit:contain; background:#fff; display:block;}
+  .ph .cap{font-size:.72rem; color:var(--bone-dim); padding:6px 6px 2px; min-height:26px;}
+  .ph label, .ph button{display:block; width:100%; background:none; border:0; border-top:1px solid var(--hairline); color:var(--brass-light); font:600 .76rem Manrope,sans-serif; padding:8px; cursor:pointer;}
+  .ph input[type=file]{display:none;}
+  .frow{display:grid; grid-template-columns:1fr 52px 120px 34px; gap:10px; margin-bottom:10px; align-items:center;}
+  #fName, #fDesc{width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--hairline); background:var(--ink); color:var(--bone); font:inherit; font-size:.9rem; box-sizing:border-box;}
+  #fDesc{resize:vertical; min-height:110px; line-height:1.5;}
+  #fName:disabled{opacity:.5; cursor:not-allowed;}
+  .frow input[type=text]{width:100%; padding:11px 12px; border-radius:8px; border:1px solid var(--hairline); background:var(--ink); color:var(--bone); font:inherit; font-size:.88rem;}
+  .frow input[type=color]{padding:2px; height:40px; width:52px; border-radius:8px; background:var(--ink); border:1px solid var(--hairline); cursor:pointer;}
+  .frow .pick{display:flex; align-items:center; gap:8px; font-size:.74rem; color:var(--brass-light); cursor:pointer; border:1px dashed var(--hairline-brass); border-radius:8px; padding:4px 8px; height:40px;}
+  .frow .pick img{width:30px; height:30px; object-fit:cover; border-radius:5px;}
+  .frow .pick input{display:none;}
+  .frow .del{background:var(--danger-wash); border:0; color:var(--danger); border-radius:8px; height:34px; width:34px; font-size:1rem; cursor:pointer;}
+  .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:26px; padding-top:18px; border-top:1px solid var(--hairline);}
+  .actions .grow{flex:1;}
+  .chk{display:flex; gap:10px; align-items:center; font-size:.88rem; color:var(--bone-dim); cursor:pointer;}
+  .btn.danger{background:var(--danger-wash); color:var(--danger); box-shadow:none;}
+  @media (max-width:760px){ .main{padding:22px 16px 60px;} .frow{grid-template-columns:1fr 52px 34px;} .frow .pick{grid-column:1 / -1; order:5;} th:nth-child(3), td:nth-child(3){display:none;} }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-seal">K</div>
+        <div class="brand-word">KORRAZ<span>Admin Console</span></div>
+      </div>
+      <nav>
+        <a href="dashboard.html" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <a href="products.html" data-page="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.7 7.4 12 12l8.3-4.6M12 12v9"/></svg>
+          Products
+        </a>
+        <a href="catalogue.html" data-page="catalogue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m3.5 15 4.5-4.5 4 4 3-3 5.5 5.5"/><circle cx="9" cy="8.5" r="1.3"/></svg>
+          Catalogue
+        </a>
+        <a href="enquiries.html" data-page="enquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+          Enquiries
+        </a>
+      </nav>
+      <div class="logout">
+        <button id="logoutBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <p class="eyebrow">Catalogue</p>
+      <div class="toolbar">
+        <div>
+          <h1>Catalogue Items</h1>
+          <p class="subtitle" style="margin:0;">Purane catalogue ke products yahin se badlein: photo replace karein, nayi finish jodein, price daalein, naam/description badlein ya product chhupayein.</p>
+        </div>
+      </div>
+      <div class="filters">
+        <input type="search" id="searchBox" placeholder="Product dhundhein (naam ya category)…" autocomplete="off">
+        <select id="catSel"><option value="">All categories</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Product</th><th>Category</th><th>Finishes</th><th>Price</th><th>Status</th><th></th></tr></thead>
+          <tbody id="body"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+  <iframe id="src" src="/products.html?noov=1" style="display:none" title="catalogue source" aria-hidden="true"></iframe>
+
+  <script src="admin.js"></script>
+  <script>
+    requireAdminAuth();
+    initSidebar('catalogue');
+
+    const $ = (id) => document.getElementById(id);
+    const KEY = (cat, name) => (cat + '-' + name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const src = (p) => (!p ? '' : /^(https?:|data:|\/)/i.test(p) ? p : '/' + p);
+    let items = [];          /* original catalogue items, read from the live products.html */
+    let overrides = {};      /* key -> what the admin changed */
+    let cur = null;          /* the item being edited */
+    let st = null;           /* its draft: { price, hidden, photos:{index:imageOrUrl}, finishes:[...] } */
+
+    /* ---- 1. read the ORIGINAL catalogue straight from products.html (so this list is never out of date) ---- */
+    function readCatalogue() {
+      return new Promise((resolve, reject) => {
+        const fr = $('src'); let tries = 0;
+        const go = () => {
+          const w = fr.contentWindow;
+          try {
+            const P = w && w.eval('typeof PRODUCTS !== "undefined" ? PRODUCTS : null'); /* PRODUCTS is a top-level const, so it is not on window */
+            const C = w && w.eval('typeof CATALOG !== "undefined" ? CATALOG : null'); /* same for CATALOG */
+            if (P && P.length && w.generateCategoryItems && w.catalogItemUrl) {
+              const out = [];
+              P.forEach((cat) => {
+                w.generateCategoryItems(cat).forEach((it) => {
+                  if (it.adminSlug) return; /* products added from Products page are edited there */
+                  const images = (it.images && it.images.length) ? Array.from(it.images) : (it.img ? [it.img] : []);
+                  out.push({
+                    key: KEY(cat.name, it.name), cat: cat.name, name: it.name, renamable: !!(C && C[cat.name] && Array.isArray(C[cat.name].items)), img: it.img || '', images,
+                    colors: Array.from(it.colors || []), specs: it.specs ? Array.from(it.specs).map((r) => Array.from(r)) : [],
+                    url: '/' + w.catalogItemUrl(cat.name, it),
+                  });
+                });
+              });
+              return resolve(out);
+            }
+          } catch (e) { /* page still loading */ }
+          if (++tries > 80) return reject(new Error('timeout'));
+          setTimeout(go, 150);
+        };
+        go();
+      });
+    }
+
+    /* ---- 2. list ---- */
+    function origPrice(it) {
+      const m = (it.specs.find((r) => /^MRP$/i.test(r[0])) || [])[1];
+      return m ? m.replace(/\s*\/\s*Pcs/i, '') : '';
+    }
+    function render() {
+      const q = $('searchBox').value.trim().toLowerCase(), c = $('catSel').value;
+      const list = items.filter((it) => (!c || it.cat === c) && (!q || (((overrides[it.key] && overrides[it.key].displayName) || '') + ' ' + it.name + ' ' + it.cat).toLowerCase().includes(q)));
+      if (!list.length) { $('body').innerHTML = '<tr><td colspan="7" class="empty-state">Koi product nahi mila.</td></tr>'; return; }
+      $('body').innerHTML = list.map((it) => {
+        const ov = overrides[it.key];
+        const p0 = ov && (ov.photos.find((p) => p.index === -1) || ov.photos.find((p) => p.index === 0));
+        const shown = p0 ? p0.url : it.img;
+        const nFin = it.colors.length + (ov ? ov.finishes.length : 0);
+        const price = ov && typeof ov.price === 'number' ? '₹' + ov.price.toLocaleString('en-IN') : (origPrice(it) ? '<span class="muted">' + escapeHtml(origPrice(it)) + '</span>' : '<span class="muted">—</span>');
+        const badge = ov ? (ov.hidden ? '<span class="badge badge-seen">Hidden</span>' : '<span class="badge badge-replied">Edited</span>') : '<span class="badge badge-new">Original</span>';
+        return `<tr>
+          <td>${shown ? `<img class="thumb" src="${escapeHtml(src(shown))}" alt="" loading="lazy">` : ''}</td>
+          <td>${ov && ov.displayName ? escapeHtml(ov.displayName) + '<div class="muted" style="font-size:.72rem;">Original: ' + escapeHtml(it.name) + '</div>' : escapeHtml(it.name)}</td><td>${escapeHtml(it.cat)}</td>
+          <td>${nFin || '<span class="muted">—</span>'}</td><td>${price}</td><td>${badge}</td>
+          <td class="row-actions"><button type="button" data-k="${escapeHtml(it.key)}">Edit</button></td></tr>`;
+      }).join('');
+    }
+    $('searchBox').addEventListener('input', render);
+    $('catSel').addEventListener('change', render);
+    $('body').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (b) openEditor(b.dataset.k); });
+
+    /* ---- 3. editor ---- */
+    function openEditor(key) {
+      cur = items.find((i) => i.key === key); if (!cur) return;
+      const ov = overrides[key];
+      st = {
+        price: ov && typeof ov.price === 'number' ? String(ov.price) : '',
+        hidden: !!(ov && ov.hidden),
+        displayName: ov && ov.displayName ? ov.displayName : '',
+        description: ov && ov.description ? ov.description : '',
+        photos: {},
+        finishes: ov ? ov.finishes.map((f) => ({ name: f.name, swatchColor: f.swatchColor, image: f.url })) : [],
+      };
+      if (ov) ov.photos.forEach((p) => { st.photos[p.index] = p.url; });
+      drawEditor(); $('ov').classList.add('on'); $('modal').scrollTop = 0;
+    }
+    function closeEditor() { $('ov').classList.remove('on'); cur = null; }
+
+    function drawEditor() {
+      const aligned = cur.colors.length > 0 && cur.colors.length === cur.images.length;
+      const photos = cur.images.length ? cur.images : [];
+      $('modal').innerHTML = `
+        <button class="x" type="button" id="mx" aria-label="Close">×</button>
+        <p class="eyebrow" style="margin:0 0 4px;">${escapeHtml(cur.cat)}</p>
+        <h2>${escapeHtml(cur.name)}</h2>
+        <p class="hint" style="margin-top:4px;"><a href="${escapeHtml(cur.url)}" target="_blank" rel="noopener" style="color:var(--brass-light);">Website par ye product dekhein ↗</a></p>
+
+        <div class="sec"><h3>Name &amp; Description</h3>
+          <p class="hint">${cur.renamable ? 'Khaali chhodenge to purana naam aur standard description hi dikhega. Naam badalne se cart / wishlist ya baaki changes par asar nahi padta.' : 'Is product ka naam category ka naam hai, isliye yahan se nahi badal sakta. Description badal sakte hain.'}</p>
+          <div class="form-row" style="margin:0 0 10px;"><input type="text" id="fName" maxlength="150" placeholder="${escapeHtml(cur.name)}" value="${escapeHtml(st.displayName)}" ${cur.renamable ? '' : 'disabled'}></div>
+          <div class="form-row" style="margin:0;"><textarea id="fDesc" rows="5" maxlength="2000" placeholder="Product ka description likhein (product page par dikhega)…">${escapeHtml(st.description)}</textarea></div>
+        </div>
+
+        <div class="sec"><h3>Price</h3>
+          <p class="hint">Khaali chhodenge to catalogue ka purana price (ya "WhatsApp par poochein") hi dikhega.</p>
+          <div class="form-row" style="max-width:220px;margin:0;"><input type="number" id="fPrice" min="0.01" step="any" placeholder="₹ per piece" value="${escapeHtml(st.price)}"></div>
+        </div>
+
+        <div class="sec"><h3>Photos</h3>
+          <p class="hint">Kisi photo par "Replace" dabakar nayi photo chunein. ${aligned ? 'Har photo ke neeche us finish ka naam hai.' : ''}</p>
+          <div class="photos">${(cur.img && !cur.images.includes(cur.img)) ? photoTile(cur.img, -1) : ''}${photos.map((p, i) => {
+            const nw = st.photos[i];
+            return `<div class="ph${nw ? ' changed' : ''}"><img src="${escapeHtml(src(nw || p))}" alt="">
+              <div class="cap">${aligned ? escapeHtml(cur.colors[i]) : 'Photo ' + (i + 1)}${p === cur.img ? ' <span style="color:var(--brass-light)" title="Ye photo product card par dikhti hai">★ main</span>' : ''}${nw ? ' · <b style="color:var(--brass-light)">new</b>' : ''}</div>
+              <label>Replace<input type="file" accept="image/*" data-i="${i}"></label>
+              ${nw ? `<button type="button" data-undo="${i}">Undo</button>` : ''}</div>`;
+          }).join('') || '<p class="hint">Is product mein abhi photo nahi hai.</p>'}</div>
+        </div>
+
+        <div class="sec"><h3>Add finish (color)</h3>
+          <p class="hint ${aligned ? '' : 'warn'}">${aligned ? 'Nayi finish ka naam, rang aur photo dein. Wo website par color circle ban kar aayegi.'
+            : 'Dhyan: is product mein photos aur finishes ek-ek ke hisaab se nahi jude hain, isliye nayi finish ki photo gallery mein judegi, par color dabane par photo apne aap nahi badlegi.'}</p>
+          <div id="fList">${st.finishes.map(finRow).join('')}</div>
+          <button type="button" class="add-finish-btn" id="fAdd">+ Add finish</button>
+        </div>
+
+        <div class="sec"><label class="chk"><input type="checkbox" id="fHide" ${st.hidden ? 'checked' : ''}> Is product ko website par <b>na dikhayein</b> (hide)</label></div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="fSave">Save changes</button>
+          <button type="button" class="btn btn-outline" id="fCancel">Cancel</button>
+          <span class="grow"></span>
+          ${overrides[cur.key] ? '<button type="button" class="btn danger" id="fReset">Reset to original</button>' : ''}
+        </div>
+        <div class="form-status" id="fStatus"></div>`;
+    }
+    function photoTile(p, i) { /* the product's MAIN photo (shown on the product card) when it is not one of the numbered gallery photos */
+      const nw = st.photos[i];
+      return `<div class="ph${nw ? ' changed' : ''}"><img src="${escapeHtml(src(nw || p))}" alt="">
+        <div class="cap"><b>Main photo</b>${nw ? ' · <b style="color:var(--brass-light)">new</b>' : ''}</div>
+        <label>Replace<input type="file" accept="image/*" data-i="${i}"></label>${nw ? `<button type="button" data-undo="${i}">Undo</button>` : ''}</div>`;
+    }
+    function finRow(f, i) {
+      return `<div class="frow" data-r="${i}">
+        <input type="text" class="fn" maxlength="60" placeholder="Finish name (e.g. Matt Black)" value="${escapeHtml(f.name)}">
+        <input type="color" class="fc" value="${/^#[0-9a-f]{6}$/i.test(f.swatchColor || '') ? f.swatchColor : '#c9a24b'}" title="Circle ka rang">
+        <label class="pick">${f.image ? `<img src="${escapeHtml(src(f.image))}" alt="">` : ''}<span>${f.image ? 'Change photo' : 'Add photo'}</span><input type="file" accept="image/*" class="ff"></label>
+        <button type="button" class="del" aria-label="Remove">×</button></div>`;
+    }
+    function syncFinishText() { /* keep typed names/colors in the draft before any redraw */
+      document.querySelectorAll('#fList .frow').forEach((row) => {
+        const f = st.finishes[+row.dataset.r]; if (!f) return;
+        f.name = row.querySelector('.fn').value; f.swatchColor = row.querySelector('.fc').value;
+      });
+      const p = $('fPrice'); if (p) st.price = p.value;
+      const h = $('fHide'); if (h) st.hidden = h.checked;
+      const nm = $('fName'); if (nm && !nm.disabled) st.displayName = nm.value;
+      const ds = $('fDesc'); if (ds) st.description = ds.value;
+    }
+
+    /* picture -> max 1000px JPEG (small, fast on the website) */
+    function toDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file), img = new Image();
+        img.onload = () => {
+          const s = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          let q = 0.86, out = c.toDataURL('image/jpeg', q);
+          while (out.length > 1_800_000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+          out.length > 2_400_000 ? reject(new Error('big')) : resolve(out);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad')); };
+        img.src = url;
+      });
+    }
+
+    $('modal').addEventListener('click', (e) => {
+      const t = e.target;
+      if (t.id === 'mx' || t.id === 'fCancel') return closeEditor();
+      if (t.dataset.undo !== undefined) { syncFinishText(); delete st.photos[+t.dataset.undo]; return drawEditor(); }
+      if (t.id === 'fAdd') { syncFinishText(); st.finishes.push({ name: '', swatchColor: '#c9a24b', image: '' }); return drawEditor(); }
+      if (t.classList.contains('del')) { syncFinishText(); st.finishes.splice(+t.closest('.frow').dataset.r, 1); return drawEditor(); }
+      if (t.id === 'fSave') return save();
+      if (t.id === 'fReset') return reset();
+    });
+    $('modal').addEventListener('change', async (e) => {
+      const t = e.target; if (t.type !== 'file' || !t.files[0]) return;
+      const status = $('fStatus');
+      try {
+        const data = await toDataUrl(t.files[0]);
+        syncFinishText();
+        if (t.dataset.i !== undefined) st.photos[+t.dataset.i] = data;
+        else st.finishes[+t.closest('.frow').dataset.r].image = data;
+        drawEditor();
+      } catch (err) { status.className = 'form-status error'; status.textContent = 'Ye photo use nahi ho sakti. JPG, PNG ya WebP photo chunein.'; }
+    });
+    $('ov').addEventListener('mousedown', (e) => { if (e.target === $('ov')) closeEditor(); });
+
+    async function save() {
+      syncFinishText();
+      const status = $('fStatus'); status.className = 'form-status'; status.textContent = 'Saving…';
+      const bad = st.finishes.find((f) => !f.name.trim() && f.image);
+      if (bad) { status.className = 'form-status error'; status.textContent = 'Photo wali finish ka naam likhein.'; return; }
+      const body = {
+        title: cur.name,
+        price: st.price === '' ? null : Number(st.price),
+        hidden: st.hidden,
+        displayName: cur.renamable && st.displayName.trim() !== cur.name ? st.displayName.trim() : '',
+        description: st.description.trim(),
+        photos: Object.keys(st.photos).map((i) => ({ index: +i, image: st.photos[i] })),
+        finishes: st.finishes.filter((f) => f.name.trim()).map((f) => ({ name: f.name.trim(), swatchColor: f.swatchColor, image: f.image || '' })),
+      };
+      try {
+        const res = await adminFetch('/api/overrides/admin/' + encodeURIComponent(cur.key), { method: 'PUT', body: JSON.stringify(body) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || 'Save nahi ho paya');
+        if (data.reset) delete overrides[cur.key]; else overrides[cur.key] = data;
+        render(); closeEditor();
+      } catch (err) { status.className = 'form-status error'; status.textContent = err.message; }
+    }
+    async function reset() {
+      if (!confirm('"' + cur.name + '" ko wapas original catalogue jaisa kar dein? Aapke photo, finish aur price ke badlav hat jayenge.')) return;
+      const res = await adminFetch('/api/overrides/admin/' + encodeURIComponent(cur.key), { method: 'DELETE' });
+      if (!res.ok) { const s = $('fStatus'); s.className = 'form-status error'; s.textContent = 'Reset nahi ho paya, dobara try karein.'; return; }
+      delete overrides[cur.key]; render(); closeEditor();
+    }
+
+    /* ---- start ---- */
+    (async function init() {
+      try {
+        const [list, ovs] = await Promise.all([readCatalogue(), adminFetch('/api/overrides/admin/all').then((r) => (r.ok ? r.json() : []))]);
+        items = list; overrides = {}; ovs.forEach((o) => { overrides[o.key] = o; });
+        const cats = [...new Set(items.map((i) => i.cat))];
+        $('catSel').innerHTML = '<option value="">All categories</option>' + cats.map((c) => `<option>${escapeHtml(c)}</option>`).join('');
+        render();
+      } catch (e) {
+        $('body').innerHTML = '<tr><td colspan="7" class="empty-state">Catalogue load nahi ho paya. Page refresh karke dekhein.</td></tr>';
+      }
+    })();
+  </script>
+</body>
+</html>
