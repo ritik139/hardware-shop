@@ -945,7 +945,7 @@ if(siteFooter && 'IntersectionObserver' in window){
   }, {rootMargin:'0px 0px 0px 0px'}).observe(siteFooter);
 }
 window.addEventListener('scroll', () => {
-  header.classList.toggle('shrink', window.scrollY > 60);
+  header.classList.toggle('shrink', window.scrollY > (header.classList.contains('shrink') ? 20 : 120)); /* two thresholds: no flicker when the page is held near the limit */
 }, {passive:true});
 
 /* ---------------- reveal on scroll ---------------- */

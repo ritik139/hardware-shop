@@ -13,14 +13,20 @@
     return (cat + '-' + name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
   };
 
+  var lateResolve;
+  /* KORRAZ_OVERRIDES_LATE = the real answer of the backend, however long it takes (no time limit). Pages show themselves first and apply it when it arrives. */
+  window.KORRAZ_OVERRIDES_LATE = new Promise(function (r) { lateResolve = r; }).then(function (map) {
+    return (map && typeof map === 'object' && !Array.isArray(map)) ? map : {};
+  });
+
   window.KORRAZ_OVERRIDES_PROMISE = new Promise(function (resolve) {
     var done = false;
     function fin(v) { if (!done) { done = true; resolve(v); } }
     setTimeout(function () { fin({}); }, 2500); /* never keep a page waiting for a slow backend */
-    if (/[?&]noov=1/.test(location.search)) return fin({}); /* admin catalogue page loads the ORIGINAL list this way */
+    if (/[?&]noov=1/.test(location.search)) { lateResolve({}); return fin({}); } /* admin catalogue page loads the ORIGINAL list this way */
     fetch('/api/overrides', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(fin, function () { fin({}); });
+      .then(function (v) { lateResolve(v); fin(v); }, function () { lateResolve({}); fin({}); });
   }).then(function (map) {
     window.KORRAZ_OVERRIDES = (map && typeof map === 'object' && !Array.isArray(map)) ? map : {};
     return window.KORRAZ_OVERRIDES;

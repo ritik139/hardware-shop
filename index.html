@@ -1259,7 +1259,7 @@ document.querySelectorAll('.footer-acc-toggle').forEach(function(t){t.addEventLi
 (function(){
   var header=document.getElementById('siteHeader');
   if(!header) return;
-  window.addEventListener('scroll',function(){ header.classList.toggle('shrink',window.scrollY>60); },{passive:true});
+  window.addEventListener('scroll',function(){ header.classList.toggle('shrink',window.scrollY>(header.classList.contains('shrink')?20:120)); },{passive:true});
   var toggle=document.getElementById('menuToggle'),panel=document.getElementById('mobileNav'),scrim=document.getElementById('mobileNavScrim'),isOpen=false;
   if(toggle&&panel){
     var pos=function(){ panel.style.top=header.getBoundingClientRect().bottom+'px'; };

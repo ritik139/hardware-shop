@@ -2092,6 +2092,11 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     const thumbsWrap = document.getElementById('pdThumbs');
     const wishBtnHtml = `<button class="pcard-wish" id="pdWishMain" aria-label="Add to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-10-9.3C.6 8 2 4.5 5.4 3.6 8 2.9 10.4 4.2 12 6.6c1.6-2.4 4-3.7 6.6-3 3.4.9 4.8 4.4 3.4 7.6-2.5 4.7-10 9.3-10 9.3Z"/></svg></button>`;
     applyColorSeries(product);
+    /* Flare Knob: open on the same photo the product card showed (the real Antique Bronze photo) instead of the first colour by rank */
+    if(product.category === 'Flare Knob' && product.colors && product.images && product.colors.length === product.images.length){
+      const k = product.images.indexOf(product.img);
+      if(k > 0){ product.colors.unshift(product.colors.splice(k, 1)[0]); product.images.unshift(product.images.splice(k, 1)[0]); }
+    }
     const catalogImages = (product.images && product.images.length) ? product.images : (product.img ? [product.img] : []);
     /* only treat images as "one per size" when the counts line up 1:1 */
     const imagePerSize = catalogImages.length > 1 && catalogImages.length === product.sizes.length;
@@ -2488,14 +2493,19 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
 
   /* Admin changes (Admin Panel > Catalogue): new photo, extra finishes, price, hidden. Applied on top of the fixed catalogue item. */
   function withOverrides(product, go){
-    const P = window.KORRAZ_OVERRIDES_PROMISE;
+    const P = window.KORRAZ_OVERRIDES_LATE || window.KORRAZ_OVERRIDES_PROMISE;
     if(!P || !product){ go(product); return; }
+    /* 1) show the product AT ONCE (waiting for the backend left the empty template and a blank photo on screen)
+       2) if the admin changed this product, show it again with the changes as soon as they arrive */
+    const pristine = JSON.parse(JSON.stringify(product)); /* the first render re-orders its copy, so keep a clean one */
+    go(product);
     P.then(map => {
-      const ov = map && map[product.id];
-      if(ov && ov.hidden){ showProductGone(); return; }
-      if(ov) window.korrazApplyOverride(product, ov);
-      go(product);
-    }).catch(() => go(product));
+      const ov = map && map[pristine.id];
+      if(!ov) return;
+      if(ov.hidden){ showProductGone(); return; }
+      window.korrazApplyOverride(pristine, ov);
+      go(pristine);
+    }).catch(() => {});
   }
 
   function loadProduct(){
@@ -3487,7 +3497,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
 (function(){
   var header=document.getElementById('siteHeader');
   if(!header) return;
-  window.addEventListener('scroll',function(){ header.classList.toggle('shrink',window.scrollY>60); },{passive:true});
+  window.addEventListener('scroll',function(){ header.classList.toggle('shrink',window.scrollY>(header.classList.contains('shrink')?20:120)); },{passive:true});
   var toggle=document.getElementById('menuToggle'),panel=document.getElementById('mobileNav'),scrim=document.getElementById('mobileNavScrim'),isOpen=false;
   if(toggle&&panel){
     var pos=function(){ panel.style.top=header.getBoundingClientRect().bottom+'px'; };
