@@ -1031,6 +1031,8 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
 </style>
 <style id="mobile-input-zoom-fix">@media(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style>
 <script src="js/catalog-overrides.js?v=1"></script>
+<style>html.pd-wait .pd-section{visibility:hidden}</style>
+<script>document.documentElement.classList.add('pd-wait');setTimeout(function(){document.documentElement.classList.remove('pd-wait')},2500); /* safety: never stay hidden */</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -2144,7 +2146,15 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     const finishImages = imagePerFinish ? catalogImages.slice(finishOffset) : [];
 
     const setCatalogMain = (src) => {
-      mainArt.innerHTML = `<img class="real-photo" src="${src}" fetchpriority="high" decoding="async" alt="${escAttr(product.title)}" style="object-fit:cover;background:#fff;"><div class="tag" id="pdMainTag">${product.category}</div>${wishBtnHtml}`;
+      /* Show a small copy of the same photo behind the big one. The thumbnail below is the same file, so it is already loaded.
+         Without this the box stays dark and empty until the big photo arrives (this is what you saw after a refresh). */
+      mainArt.style.backgroundImage = 'url("' + String(kImg(src, 360)).replace(/"/g, '%22') + '")';
+      mainArt.style.backgroundSize = 'cover';
+      mainArt.style.backgroundPosition = 'center';
+      mainArt.style.backgroundRepeat = 'no-repeat';
+      mainArt.innerHTML = `<img class="real-photo" src="${src}" fetchpriority="high" decoding="async" alt="${escAttr(product.title)}" style="object-fit:cover;background:transparent;"><div class="tag" id="pdMainTag">${product.category}</div>${wishBtnHtml}`;
+      const mainPhoto = mainArt.querySelector('img.real-photo'); /* white background only once the big photo has loaded (for transparent PNGs) */
+      if(mainPhoto){ if(mainPhoto.complete && mainPhoto.naturalWidth) mainPhoto.style.background = '#fff'; else mainPhoto.addEventListener('load', () => { mainPhoto.style.background = '#fff'; }, { once: true }); }
       syncMainWishState();
     };
     const setActiveThumbBySrc = (src) => {
@@ -2800,6 +2810,7 @@ header .nav-inner, header.shrink .nav-inner{padding-left:clamp(16px,3.4vw,48px);
     const initParams = new URLSearchParams(window.location.search);
     if(initParams.get('src') !== 'catalog'){ await loadCatalog(); }
     loadProduct();
+    document.documentElement.classList.remove('pd-wait'); /* the product is on the page now: show it (hidden until now so the empty template never flashes) */
 
     // Wire up the Add to Cart / Wishlist buttons — now that loadProduct() has
     // built the page (including the main-image wishlist button), so the
