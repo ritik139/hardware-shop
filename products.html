@@ -1456,7 +1456,7 @@ const PRODUCTS = [
   {name:'Flare Products', sub:'Flare hardware collection', count:2, icon:'bracket', parent:'Flare Products', img:'images/catalog-demo/Flare BRass/Flarepvtblack.jpg'},
   {name:'Chest Handle', sub:'Solid brass chest handle', count:1, icon:'knob', parent:'Knobs & Handles', img:'images/catalog-demo/chest handle/chesthandle-3inch.jpg'},
   {name:'Big Vaccum', sub:'Heavy duty vacuum fitting', count:1, icon:'bracket', parent:'Miscellaneous', img:'images/catalog-demo/big vaccum/big vaccummain.jpg'},
-  {name:'BR Concealed Flat Lat', sub:'Brass concealed flat latch', count:1, icon:'bolt', parent:'Bolts & Latches', img:'images/catalog-demo/brass conceld flat lat/brass conceled flattype1.jpg'},
+  {name:'BR Concealed Flat Lat', sub:'Brass concealed flat latch', count:1, icon:'bolt', parent:'Bolts & Latches', img:'images/catalog-demo/brass conceld flat lat/brass conceled flatantique.jpg'},
   {name:'SS New Consil Socket', sub:'Heavy duty stainless steel consil socket', count:1, icon:'socket', parent:'Brackets', img:'images/catalog-demo/ss rod consil/1ssrodconsilmain.jpg'}
 ];
 let TOTAL_PRODUCTS = PRODUCTS.length;
@@ -1669,7 +1669,7 @@ const CATALOG = {
   'Glass Hinges': { type:'sizes', img:'images/catalog-demo/Glass Hingas/Glass Hingascolor4.jpg', images:['images/catalog-demo/Glass Hingas/Glass Hingascolor4.jpg','images/catalog-demo/Glass Hingas/Glass Hingasmain.jpg','images/catalog-demo/Glass Hingas/Glass Hingascolor1.jpg','images/catalog-demo/Glass Hingas/Glass Hingascolor2.jpg','images/catalog-demo/Glass Hingas/Glass Hingascolor3.jpg'], colors:['Black','Rose Gold','Gold','Antique Bronze','Silver Chrome'], sizes:[] },
   'Chest Handle': { type:'sizes', note:'CP', img:'images/catalog-demo/chest handle/chesthandle-3inch.jpg', images:['images/catalog-demo/chest handle/chesthandle-3inch.jpg','images/catalog-demo/chest handle/chesthandle-4inch.jpg'], sizes:['3"','4"'] },
   'Big Vaccum': { type:'sizes', img:'images/catalog-demo/big vaccum/big vaccumcolor1.jpg', images:['images/catalog-demo/big vaccum/big vaccumcolor1.jpg','images/catalog-demo/big vaccum/big vaccummain.jpg','images/catalog-demo/big vaccum/big vaccumcolor2.jpg','images/catalog-demo/big vaccum/big vaccumcolor4.jpg','images/catalog-demo/big vaccum/big vaccumcolor3.jpg'], colors:['Black','Rose Gold','Gold','Antique Bronze','Silver Chrome'], colorLabel:'Finish', sizes:[] },
-  'BR Concealed Flat Lat': { type:'sizes', note:'SSF', img:'images/catalog-demo/brass conceld flat lat/brass conceled flattype1.jpg', images:['images/catalog-demo/brass conceld flat lat/brass conceled flattype1.jpg','images/catalog-demo/brass conceld flat lat/brass conceled flatmain.jpg'], sizes:['8\" (Round)'] },
+  'BR Concealed Flat Lat': { type:'sizes', note:'Antique / SSF', img:'images/catalog-demo/brass conceld flat lat/brass conceled flatantique.jpg', images:['images/catalog-demo/brass conceld flat lat/brass conceled flatantique.jpg','images/catalog-demo/brass conceld flat lat/brass conceled flatssf.jpg'], colors:['Antique','SSF'], colorLabel:'Finish', sizes:['8"','10"'] },
   'SS New Consil Socket': { type:'sizes', note:'1" SS New Consil Socket Heavy · Rust Resistant · Smooth Operation', img:'images/catalog-demo/ss rod consil/1ssrodconsilmain.jpg', images:['images/catalog-demo/ss rod consil/1ssrodconsilmain.jpg','images/catalog-demo/ss rod consil/1ssrodconsilcolo1.jpg'], colors:['SSF Matt','CP'], colorLabel:'Finish', sizes:['1"'] },
   /* Oval Socket: single product, no variation */
 };
@@ -2667,7 +2667,7 @@ document.getElementById('subForm').addEventListener('submit', function(e){
     {name:'Flare Products', sub:'Flare hardware collection', img:'images/catalog-demo/Flare BRass/Flarepvtblack.jpg'},
     {name:'Chest Handle', sub:'Solid brass chest handle', img:'images/catalog-demo/chest handle/chesthandle-3inch.jpg'},
     {name:'Big Vaccum', sub:'Heavy duty vacuum fitting', img:'images/catalog-demo/big vaccum/big vaccummain.jpg'},
-    {name:'BR Concealed Flat Lat', sub:'Brass concealed flat latch', img:'images/catalog-demo/brass conceld flat lat/brass conceled flattype1.jpg'},
+    {name:'BR Concealed Flat Lat', sub:'Brass concealed flat latch', img:'images/catalog-demo/brass conceld flat lat/brass conceled flatantique.jpg'},
     {name:'SS New Consil Socket', sub:'Heavy duty stainless steel consil socket', img:'images/catalog-demo/ss rod consil/1ssrodconsilmain.jpg'}
   ];
   var SEARCH_INDEX = (window.KORRAZ_SEARCH && window.KORRAZ_SEARCH.length) ? window.KORRAZ_SEARCH : ((typeof PRODUCTS !== 'undefined' && PRODUCTS.length) ? PRODUCTS : FALLBACK_SEARCH_INDEX);
